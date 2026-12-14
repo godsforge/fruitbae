@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# local AI image tools (re-install to re-run tools/hd-juices.py / tools/hd-menu.py)
+tools/.aivenv/
+tools/.esrgan/
+
+# editor / local assistant settings
+.claude/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

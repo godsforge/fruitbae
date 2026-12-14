@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fruitbae Karur — Crush to Drink</title>
+<meta name="description" content="FRUITBAE® Karur — fresh fruit juices, faloodas, sundaes, smoothie bowls and waffles at Valli's Corner, MG Salai, Karur. Open daily 12 PM – 12 AM.">
+<meta name="theme-color" content="#ec2a8b">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LOADER: real fruit juice — fruit orbits a glass that fills with progress ============ -->
+<div class="jw" id="jw" role="status" aria-label="Loading Fruitbae">
+  <div class="jw__sky" aria-hidden="true"><span class="jw__sun"></span></div>
+  <div class="jw__word" aria-hidden="true"><span>FRUITBAE&nbsp;·&nbsp;KARUR&nbsp;·&nbsp;CRUSH&nbsp;TO&nbsp;DRINK&nbsp;·&nbsp;</span><span>FRUITBAE&nbsp;·&nbsp;KARUR&nbsp;·&nbsp;CRUSH&nbsp;TO&nbsp;DRINK&nbsp;·&nbsp;</span></div>
+  <div class="jw__fly" id="jwFly" aria-hidden="true"></div>
+  <div class="jw__orbit" id="jwOrbit" aria-hidden="true"></div>
+
+  <div class="jw__brand">
+    <img src="assets/img/logo.png" alt="" width="52" height="52">
+    <div><b>FRUITBAE<sup>®</sup> · Karur</b><span id="jwMsg">Picking the ripest watermelon…</span></div>
+  </div>
+
+  <div class="jw__meter" aria-hidden="true">
+    <div class="jw__drops" id="jwDrops"></div>
+    <!-- real 3D-rendered glass (assets/img/loader-glass.png, from tools/render-loader-glass.js); juice fills behind it -->
+    <svg class="jw__glass" viewBox="0 0 520 860">
+      <defs>
+        <clipPath id="jwClip"><path d="M72 40 L72 94 L86.6 680.5 A173.4 69.5 0 0 0 433.4 680.5 L448 94 L448 40 Z"/></clipPath>
+        <linearGradient id="jwJuice" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="jwj1"/><stop offset=".7" class="jwj2"/></linearGradient>
+        <linearGradient id="jwShade" x1="0" x2="1" y1="0" y2="0">
+          <stop offset=".14" stop-color="#000" stop-opacity=".3"/><stop offset=".38" stop-color="#fff" stop-opacity=".16"/>
+          <stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".3"/>
+        </linearGradient>
+        <radialGradient id="jwTop" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></radialGradient>
+      </defs>
+      <g clip-path="url(#jwClip)">
+        <g class="jw__liquid" id="jwLiquid">
+          <rect x="0" y="0" width="520" height="800" fill="url(#jwJuice)"/>
+          <rect x="0" y="0" width="520" height="800" fill="url(#jwShade)"/>
+          <circle class="jw__bub" cx="200" cy="0" r="7"/><circle class="jw__bub" cx="300" cy="0" r="5"/><circle class="jw__bub" cx="350" cy="0" r="6"/><circle class="jw__bub" cx="160" cy="0" r="4"/>
+          <g transform="translate(260 0)"><g class="jw__surf"><ellipse rx="1" ry="1" class="jw__surfc"/><ellipse rx="1" ry="1" fill="url(#jwTop)"/></g></g>
+        </g>
+      </g>
+      <image href="assets/img/loader-glass.png" width="520" height="860"/>
+    </svg>
+    <div class="jw__pct"><span id="jwPct">0</span><em>%</em></div>
+  </div>
+
+  <div class="jw__pour" id="jwPour" aria-hidden="true">
+    <img src="assets/img/logo.png" alt="" width="170" height="170">
+  </div>
+</div>
+
+<!-- blurred colour backdrop that shifts with each flavour (like the reference) -->
+<div class="backdrop" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__brand" aria-label="Fruitbae home">
+    <img src="assets/img/logo.png" alt="Fruitbae logo" width="44" height="44">
+    <span>FRUITBAE<sup>®</sup><small>Karur</small></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Main">
+    <a href="#home" class="is-active">Home</a>
+    <a href="#juices">Juices</a>
+    <a href="#story">Our Crush</a>
+    <a href="#menu">Menu</a>
+    <a href="#icecream">Ice Cream</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="nav__actions">
+    <a class="icon-btn" href="tel:08220120047" aria-label="Call Fruitbae Karur">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+    <a class="btn btn--light" href="https://www.fruitbae.com/" target="_blank" rel="noopener">Order Online</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO / FLAVOUR SLIDER ============ -->
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured juices">
+  <div class="stage" id="stage">
+    <div class="stage__bg"></div>
+    <div class="stage__grain"></div>
+
+    <!-- tags -->
+    <ul class="tags" id="tags" aria-hidden="true"></ul>
+
+    <!-- giant flavour words -->
+    <div class="words" aria-hidden="true"><div class="words__track" id="words"></div></div>
+
+    <!-- floating fruit (PNG) layer behind glass -->
+    <div class="fruits fruits--back" id="fruitsBack"></div>
+
+    <!-- glasses (real product photos, cut out) -->
+    <div class="glasses" id="glasses"></div>
+
+    <!-- floating fruit layer in front -->
+    <div class="fruits fruits--front" id="fruitsFront"></div>
+
+    <!-- liquid wave at the base -->
+    <div class="pool" aria-hidden="true">
+      <svg class="pool__w pool__w1" viewBox="0 0 2880 220" preserveAspectRatio="none"><path d="M0 90 C240 40 480 140 720 90 S1200 40 1440 90 S1920 140 2160 90 S2640 40 2880 90 V220 H0Z"/></svg>
+      <svg class="pool__w pool__w2" viewBox="0 0 2880 220" preserveAspectRatio="none"><path d="M0 120 C200 80 520 170 720 120 S1240 80 1440 120 S1960 170 2160 120 S2680 80 2880 120 V220 H0Z"/></svg>
+      <div class="pool__drops"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+
+
+    <!-- 100% badge with rotating text -->
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="badge__ring">
+        <defs><path id="circ" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+        <text><textPath href="#circ" textLength="462" lengthAdjust="spacing">REAL FRUIT • CRUSH TO DRINK • FRUITBAE KARUR •</textPath></text>
+      </svg>
+      <span class="badge__num">100%</span>
+    </div>
+
+    <!-- controls -->
+    <div class="ctrl">
+      <span class="ctrl__count"><b id="cur">01</b> / <span id="tot">04</span></span>
+      <div class="ctrl__bar"><span id="bar"></span></div>
+      <button class="ctrl__btn" id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="ctrl__btn" id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE RIBBON ============ -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__row">
+    <div class="ribbon__track">
+      <span>Crush to Drink</span><img src="assets/hd/watermelon.webp" alt=""><span>Fresh Juices</span><img src="assets/hd/orange.webp" alt=""><span>Faloodas</span><img src="assets/hd/grapes.webp" alt=""><span>Sundaes</span><img src="assets/hd/strawberries.webp" alt=""><span>Smoothie Bowls</span><img src="assets/hd/lime.webp" alt=""><span>Waffles</span><img src="assets/hd/papaya.webp" alt="">
+      <span>Crush to Drink</span><img src="assets/hd/watermelon.webp" alt=""><span>Fresh Juices</span><img src="assets/hd/orange.webp" alt=""><span>Faloodas</span><img src="assets/hd/grapes.webp" alt=""><span>Sundaes</span><img src="assets/hd/strawberries.webp" alt=""><span>Smoothie Bowls</span><img src="assets/hd/lime.webp" alt=""><span>Waffles</span><img src="assets/hd/papaya.webp" alt="">
+    </div>
+  </div>
+</div>
+
+<!-- ============ JUICES (pinned horizontal scroll) ============ -->
+<section class="juices" id="juices">
+  <div class="wrap">
+    <div class="juices__head">
+      <p class="eyebrow">The juice bar</p>
+      <h2 class="h2">Pick your <em>crush.</em></h2>
+      <p class="lead">Every glass poured fresh at Fruitbae Karur. Tap a juice to see it poured into a 3D glass.</p>
+    </div>
+    <ul class="jgrid" id="jGrid">
+      <li class="jcard" style="--juice:#e8355a;--juice2:#ff6b88">
+        <button class="jcard__btn" type="button" data-juice="watermelon" data-name="Watermelon Cooler" data-color="#e8355a" data-color2="#ff6b88" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_71_03cd2c71bbc2f53f49fb319a02ecbf73.jpg" alt="Watermelon juice with lime and mint" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Watermelon Cooler</span>
+            <span class="jcard__desc">Summer in a glass — watermelon, lime and a few mint leaves.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Hydrating</span><span class="jcard__chip">Minty</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="jcard" style="--juice:#f7931e;--juice2:#ffb347">
+        <button class="jcard__btn" type="button" data-juice="orange" data-name="Orange Burst" data-color="#f7931e" data-color2="#ffb347" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_217_e4facefad246072e6d7b2cf70f394aee.jpg" alt="Fresh orange juice with citrus fruits" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Orange Burst</span>
+            <span class="jcard__desc">Bright, tangy citrus squeezed into a sunny, pulpy pour.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Zesty</span><span class="jcard__chip">Vitamin C</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="jcard" style="--juice:#f26b2e;--juice2:#ff9a5a">
+        <button class="jcard__btn" type="button" data-juice="papaya" data-name="Papaya Velvet" data-color="#f26b2e" data-color2="#ff9a5a" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_241_cddb39f23a754a4ad08b27776493ffed.jpg" alt="Papaya juice beside a halved papaya" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Papaya Velvet</span>
+            <span class="jcard__desc">Silky, sunset-orange papaya — smooth, mellow and filling.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Smooth</span><span class="jcard__chip">Tropical</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="jcard" style="--juice:#55186f;--juice2:#b55cd6">
+        <button class="jcard__btn" type="button" data-juice="grape" data-name="Grape Royale" data-color="#55186f" data-color2="#b55cd6" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_237_70c6d34748024f75ade9541d0808cbe7.jpg" alt="Black grape juice with grapes and vine leaves" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Grape Royale</span>
+            <span class="jcard__desc">Deep, jewel-toned black grape with a rich, sweet finish.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Bold</span><span class="jcard__chip">Rich</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="jcard" style="--juice:#c9851a;--juice2:#f2b544">
+        <button class="jcard__btn" type="button" data-juice="lemontea" data-name="Iced Lemon Tea" data-color="#c9851a" data-color2="#f2b544" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_163_4dcbb43889d4701540f1e16432ef8040.jpg" alt="Iced lemon tea with lime slices, ice and basil" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Iced Lemon Tea</span>
+            <span class="jcard__desc">Brewed, chilled and loaded with lime wheels and crushed ice.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Chilled</span><span class="jcard__chip">Citrusy</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="jcard" style="--juice:#f5a612;--juice2:#ffd056">
+        <button class="jcard__btn" type="button" data-juice="mango" data-name="Mango Magic" data-color="#f5a612" data-color2="#ffd056" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_184_475a125acbe5dc3c9e96620716983883.jpg" alt="Mango juice and milkshake with fresh mangoes" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Mango Magic</span>
+            <span class="jcard__desc">Ripe seasonal mangoes blended thick, golden and sweet.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Seasonal</span><span class="jcard__chip">Thick</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+      <li class="jcard" style="--juice:#8a5a36;--juice2:#c08a5e">
+        <button class="jcard__btn" type="button" data-juice="coffee" data-name="Cold Coffee" data-color="#8a5a36" data-color2="#c08a5e" aria-haspopup="dialog">
+          <span class="jcard__img"><img src="Product_image/imgi_119_6a10cefa19e607e2aa85655aa0815287.jpg" alt="Cold coffee with a scoop of ice cream" loading="lazy" width="400" height="400"></span>
+          <span class="jcard__body">
+            <span class="jcard__name">Cold Coffee</span>
+            <span class="jcard__desc">Chilled coffee shaken creamy and topped with a scoop.</span>
+            <span class="jcard__meta"><span class="jcard__chip">Creamy</span><span class="jcard__chip">Coffee</span><span class="jcard__cta">View in 3D</span></span>
+          </span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3D juice viewer (opens when a juice is tapped) -->
+<div class="jv" id="jv" role="dialog" aria-modal="true" aria-labelledby="jvName" hidden>
+  <div class="jv__stage" id="jvStage"><canvas class="jv__canvas" id="jvCanvas"></canvas><p class="jv__status" id="jvStatus">Pouring…</p></div>
+  <div class="jv__info">
+    <p class="eyebrow">Fresh from the juice bar</p>
+    <h2 class="jv__name" id="jvName">Juice</h2>
+    <p class="jv__desc" id="jvDesc"></p>
+    <p class="jv__fill"><b id="jvPct">0</b>% poured</p>
+    <p class="jv__hint">Drag to turn the glass · scroll or pinch to zoom</p>
+    <div class="jv__actions"><button class="btn btn--brand" type="button" id="jvReplay">Pour again</button><a class="btn btn--ghost" href="https://www.fruitbae.com/" target="_blank" rel="noopener">Order online</a></div>
+  </div>
+  <button class="jv__close" type="button" id="jvClose" aria-label="Close 3D view">&times;</button>
+</div>
+
+<!-- ============ STORY: glass fills as you scroll ============ -->
+<div class="sdiv" data-kind="float" data-up="juices" aria-hidden="true"></div>
+<section class="story" id="story">
+  <div class="story__rain" id="storyRain" aria-hidden="true"></div>
+  <div class="story__sticky">
+    <div class="story__visual">
+      <div class="story__word" data-speed="-0.25" aria-hidden="true">CRUSH</div>
+      <div class="drop-zone" id="dropZone" aria-hidden="true"></div>
+      <!-- real 3D-rendered glass (same render as the loader); juice rises behind it as you scroll -->
+      <svg class="sglass" viewBox="0 0 520 860" aria-hidden="true">
+        <defs>
+          <clipPath id="gclip"><path d="M72 40 L72 94 L86.6 680.5 A173.4 69.5 0 0 0 433.4 680.5 L448 94 L448 40 Z"/></clipPath>
+          <linearGradient id="gshade" x1="0" x2="1" y1="0" y2="0">
+            <stop offset=".14" stop-color="#000" stop-opacity=".28"/><stop offset=".38" stop-color="#fff" stop-opacity=".16"/>
+            <stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".28"/>
+          </linearGradient>
+          <linearGradient id="gdepth" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity=".18"/></linearGradient>
+          <radialGradient id="gtop" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></radialGradient>
+        </defs>
+        <g clip-path="url(#gclip)">
+          <g id="liquid" class="liquid">
+            <rect class="liquid__body" x="0" y="0" width="520" height="800"/>
+            <rect x="0" y="0" width="520" height="800" fill="url(#gdepth)"/>
+            <rect x="0" y="0" width="520" height="800" fill="url(#gshade)"/>
+            <circle class="bub" cx="200" cy="0" r="8"/><circle class="bub" cx="300" cy="0" r="6"/><circle class="bub" cx="350" cy="0" r="7"/><circle class="bub" cx="160" cy="0" r="5"/>
+            <g transform="translate(260 0)"><g class="liquid__surf"><ellipse class="liquid__top" rx="1" ry="1"/><ellipse rx="1" ry="1" fill="url(#gtop)"/></g></g>
+          </g>
+        </g>
+        <image href="assets/img/loader-glass.png" width="520" height="860"/>
+      </svg>
+      <div class="story__pct"><b id="fillPct">0</b>% full</div>
+    </div>
+    <div class="story__steps">
+      <p class="eyebrow">Our crush</p>
+      <h2 class="h2">From fruit<br>to <em>glass.</em></h2>
+      <ol class="steps" id="steps">
+        <li class="step is-on" data-color="#ff5a76" data-color2="#e8243f">
+          <span>01</span>
+          <div><h3>Pick</h3><p>Ripe watermelons, oranges, papayas, grapes and more — choose the fruit you're crushing on today.</p></div>
+        </li>
+        <li class="step" data-color="#ffb347" data-color2="#f2700f">
+          <span>02</span>
+          <div><h3>Crush</h3><p>The fruit is crushed when you order, so every glass is bright, pulpy and full of flavour.</p></div>
+        </li>
+        <li class="step" data-color="#b26ad0" data-color2="#5a1a7a">
+          <span>03</span>
+          <div><h3>Sip</h3><p>Poured chilled into a tall glass. Grab a seat — the ambience is half the fun.</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU / BEYOND THE GLASS ============ -->
+<div class="sdiv" data-kind="drip" data-up="story" aria-hidden="true"></div>
+<section class="menu" id="menu">
+  <img class="menu__deco d1" src="assets/hd/strawberries.webp" alt="" data-speed="0.18">
+  <img class="menu__deco d2" src="assets/hd/cherries.webp" alt="" data-speed="-0.12">
+  <img class="menu__deco d3" src="assets/hd/lime-2.webp" alt="" data-speed="0.25">
+  <div class="wrap">
+    <div class="menu__head">
+      <p class="eyebrow reveal">Beyond the glass</p>
+      <h2 class="h2 reveal" style="--d:.08s">Sweet, cold &amp; <em>made to share.</em></h2>
+      <p class="lead reveal" style="--d:.16s">Faloodas, sundaes, smoothie bowls, waffles and comfort bites — the things Karur keeps coming back for.</p>
+    </div>
+    <div class="bento">
+      <figure class="tile t-a reveal" style="--d:0s;--c:#f4d7c8">
+        <img src="Product_image/imgi_96_a3a86a5f92d83bcdf835b6b3b416136f.jpg" alt="Dessert bowl with ice cream, gulab jamun and nuts" loading="lazy">
+        <figcaption><b>Desserts &amp; Sundaes</b><span>Scoops, syrups &amp; crunch</span></figcaption>
+        <img class="tile__pop" src="assets/hd/ic-sundae.webp" alt="">
+      </figure>
+      <figure class="tile t-b reveal" style="--d:.08s;--c:#ffd9c2">
+        <img src="Product_image/imgi_278_ae60047b634c914eaf7fc24d9b1d6b23.jpg" alt="Smoothie bowl topped with granola, banana and pomegranate" loading="lazy">
+        <figcaption><b>Smoothie Bowls</b><span>Granola, fruit &amp; seeds</span></figcaption>
+        <img class="tile__pop" src="assets/hd/mango.webp" alt="">
+      </figure>
+      <figure class="tile t-c reveal" style="--d:.16s;--c:#e9d3c0">
+        <img src="Product_image/imgi_119_6a10cefa19e607e2aa85655aa0815287.jpg" alt="Cold coffee with a scoop of ice cream" loading="lazy">
+        <figcaption><b>Cold Coffee</b><span>Topped with a scoop</span></figcaption>
+        <img class="tile__pop" src="assets/hd/ic-mocha.webp" alt="">
+      </figure>
+      <figure class="tile t-d reveal" style="--d:.04s;--c:#ffe6b8">
+        <img src="Product_image/imgi_324_364217f67c9443ba233a6ecdaef208f0.jpg" alt="Waffle with chocolate filling" loading="lazy">
+        <figcaption><b>Choco Waffles</b><span>Melty in every square</span></figcaption>
+      </figure>
+      <figure class="tile t-e reveal" style="--d:.12s;--c:#ffeccc">
+        <img src="Product_image/imgi_326_6c396e2f20ee2eea6180e31aa02a0e57.jpg" alt="Classic waffle with honey syrup" loading="lazy">
+        <figcaption><b>Honey Waffles</b><span>Golden &amp; crisp</span></figcaption>
+      </figure>
+      <figure class="tile t-f reveal" style="--d:.2s;--c:#fff3c4">
+        <img src="Product_image/imgi_184_475a125acbe5dc3c9e96620716983883.jpg" alt="Mango juice and milkshake with fresh mangoes" loading="lazy">
+        <figcaption><b>Mango &amp; Shakes</b><span>Seasonal favourites</span></figcaption>
+        <img class="tile__pop" src="assets/hd/mango.webp" alt="">
+      </figure>
+      <figure class="tile t-g reveal" style="--d:.1s;--c:#f1f1ea">
+        <img src="Product_image/imgi_270_eea037f8f809fe8657a95e78d933d6b8.jpg" alt="Grilled sandwich with fries and ketchup" loading="lazy">
+        <figcaption><b>Sandwiches &amp; Bites</b><span>Crispy sides included</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICE CREAM: Scoop Studio ============ -->
+<div class="sdiv" data-kind="splash" data-up="menu" aria-hidden="true"></div>
+<section class="ice" id="icecream" aria-label="Ice cream flavours">
+  <svg class="ice__melt" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ice__melt-fill" d="M0 0 H1440 V26 C1400 26 1392 70 1376 70 C1360 70 1360 30 1320 30 C1270 30 1268 104 1240 104 C1212 104 1214 34 1160 32 C1100 30 1090 58 1060 58 C1030 58 1036 26 980 26 C930 26 926 88 900 88 C874 88 878 30 820 30 C760 30 752 118 722 118 C692 118 694 34 640 32 C590 30 580 64 552 64 C524 64 530 28 470 28 C420 28 414 96 388 96 C362 96 366 32 310 30 C260 28 252 60 226 60 C200 60 204 26 150 26 C104 26 100 80 74 80 C48 80 50 26 0 26 Z"/>
+    <g class="ice__drips"><ellipse cx="722" cy="118" rx="9" ry="11"/><ellipse cx="1240" cy="104" rx="8" ry="10"/><ellipse cx="388" cy="96" rx="8" ry="10"/><ellipse cx="900" cy="88" rx="7" ry="9"/></g>
+  </svg>
+
+  <img class="ice__float f1" src="assets/hd/cherries.webp" alt="" data-speed="0.22" loading="lazy">
+  <img class="ice__float f2" src="assets/hd/strawberry.webp" alt="" data-speed="-0.14" loading="lazy">
+  <img class="ice__float f3" src="assets/hd/kiwi.webp" alt="" data-speed="0.3" loading="lazy">
+  <img class="ice__float f4" src="assets/hd/cherry.webp" alt="" data-speed="-0.2" loading="lazy">
+
+  <div class="wrap ice__wrap">
+    <div class="ice__copy">
+      <p class="eyebrow reveal">The scoop studio</p>
+      <h2 class="h2 reveal" style="--d:.08s">Cold, creamy &amp; <em>melting for you.</em></h2>
+      <div class="ice__info" id="iceInfo" aria-live="polite">
+        <h3 id="iceName">Strawberry Swirl</h3>
+        <p id="iceDesc">Fresh strawberry sorbet over vanilla and pistachio, packed into a crisp waffle cone.</p>
+        <ul class="ice__tags" id="iceTags"><li>Fruity</li><li>Creamy</li><li>Waffle cone</li></ul>
+      </div>
+      <a class="btn btn--brand reveal" style="--d:.2s" href="https://www.fruitbae.com/" target="_blank" rel="noopener">Order a scoop</a>
+    </div>
+
+    <div class="ice__stage" id="iceStage">
+      <span class="ice__halo" aria-hidden="true"></span>
+      <span class="ice__ring" aria-hidden="true"></span>
+      <div class="ice__scoops" id="iceScoops"></div>
+      <span class="ice__plate" aria-hidden="true"></span>
+      <svg class="ice__puddle" viewBox="0 0 300 60" aria-hidden="true"><path d="M20 30 C20 10 80 8 150 10 C220 8 282 12 280 30 C282 48 240 46 220 52 C200 58 190 44 160 50 C130 56 120 46 90 52 C60 58 20 50 20 30 Z"/></svg>
+    </div>
+
+    <div class="ice__picker" role="tablist" aria-label="Choose a flavour" id="icePicker"></div>
+  </div>
+</section>
+
+<!-- ============ LOVE (Google Maps data) ============ -->
+<div class="sdiv" data-kind="melt" data-up="icecream" aria-hidden="true"></div>
+<section class="love" id="love">
+  <div class="wrap love__grid">
+    <div class="love__score reveal">
+      <p class="eyebrow">Loved in Karur</p>
+      <div class="score"><b class="count" data-to="4.6" data-dec="1">0.0</b><span>/5</span></div>
+      <div class="stars" style="--r:4.6" aria-label="Rated 4.6 out of 5"><span>★★★★★</span><span class="stars__fill">★★★★★</span></div>
+      <p class="love__meta"><b class="count" data-to="885">0</b>+ Google reviews</p>
+      <div class="bars" aria-label="Rating breakdown">
+        <div><span>5★</span><i style="--w:74%"></i><em>659</em></div>
+        <div><span>4★</span><i style="--w:17%"></i><em>152</em></div>
+        <div><span>3★</span><i style="--w:4%"></i><em>35</em></div>
+        <div><span>2★</span><i style="--w:1%"></i><em>8</em></div>
+        <div><span>1★</span><i style="--w:3.5%"></i><em>31</em></div>
+      </div>
+    </div>
+    <div class="love__topics">
+      <h2 class="h2 reveal">What people<br><em>talk about.</em></h2>
+      <p class="lead reveal" style="--d:.08s">Topics that pop up most in Fruitbae Karur's Google reviews.</p>
+      <ul class="topics">
+        <li class="reveal" style="--d:.05s"><img src="assets/hd/strawberries.webp" alt="">Ambience <small>38</small></li>
+        <li class="reveal" style="--d:.1s"><img src="assets/hd/ic-strawberry.webp" alt="">Faloodas <small>8</small></li>
+        <li class="reveal" style="--d:.15s"><img src="assets/hd/ic-bubblegum.webp" alt="">Kid-friendly <small>5</small></li>
+        <li class="reveal" style="--d:.2s"><img src="assets/hd/mint.webp" alt="">Polite staff <small>4</small></li>
+        <li class="reveal" style="--d:.25s"><img src="assets/hd/ic-sundae.webp" alt="">Sundaes <small>3</small></li>
+        <li class="reveal" style="--d:.3s"><img src="assets/hd/orange.webp" alt="">Hangout spot <small>3</small></li>
+        <li class="reveal" style="--d:.35s"><img src="assets/hd/watermelon.webp" alt="">Juice shots <small>2</small></li>
+        <li class="reveal" style="--d:.4s"><img src="assets/hd/lime.webp" alt="">Peaceful place <small>2</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<div class="sdiv" data-kind="fizz" data-up="love" aria-hidden="true"></div>
+<section class="visit" id="visit">
+  <div class="wrap visit__grid">
+    <div class="visit__card reveal">
+      <img class="visit__logo" src="assets/img/logo.png" alt="Fruitbae — Crush to Drink">
+      <h2 class="h2">FRUITBAE<sup>®</sup> | <em>Karur</em></h2>
+      <p class="visit__type">Dessert restaurant · Juice bar</p>
+      <ul class="info">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <div><b>Address</b><span>Valli's Corner, No: 210A/7, Mahatma Gandhi Salai, North, Karur, Tamil Nadu 639002</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4V6h-2v7.4l5 3 1-1.7z"/></svg>
+          <div><b>Hours <em class="open" id="openNow">Open daily</em></b><span>Monday – Sunday · 12 PM – 12 AM</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <div><b>Phone</b><a href="tel:08220120047">082201 20047</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2H8a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6A15.7 15.7 0 0 0 8 8zm4 12a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6A15.7 15.7 0 0 0 16 16h2.9a8 8 0 0 1-4.3 3.6zM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></svg>
+          <div><b>Website</b><a href="https://www.fruitbae.com/" target="_blank" rel="noopener">fruitbae.com</a></div>
+        </li>
+      </ul>
+      <div class="visit__cta">
+        <a class="btn btn--brand" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.9637586,78.0683147" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn--ghost" href="tel:08220120047">Call now</a>
+      </div>
+    </div>
+    <div class="visit__map reveal" style="--d:.1s">
+      <iframe title="Fruitbae Karur on Google Maps" src="https://maps.google.com/maps?q=10.9637586,78.0683147&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <img class="visit__pin" src="assets/hd/watermelon.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIG CTA ============ -->
+<div class="sdiv" data-kind="pour" data-up="visit" aria-hidden="true"></div>
+<section class="finale" id="finale">
+  <div class="finale__rain" id="rain" aria-hidden="true"></div>
+  <h2 class="finale__title"><span>Crush</span><span>to</span><span>Drink.</span></h2>
+  <p class="finale__sub">Come thirsty. Leave happy. Fruitbae, MG Salai, Karur.</p>
+  <a class="btn btn--light btn--lg" href="https://www.fruitbae.com/" target="_blank" rel="noopener">Order your crush</a>
+</section>
+</main>
+
+<div class="sdiv" data-kind="drip2" data-up="finale" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a href="#home" class="nav__brand"><img src="assets/img/logo.png" alt="Fruitbae logo" width="40" height="40"><span>FRUITBAE<sup>®</sup><small>Karur</small></span></a>
+    <p>Valli's Corner, 210A/7 MG Salai, Karur 639002 · <a href="tel:08220120047">082201 20047</a></p>
+    <p>© <span id="yr">2026</span> Fruitbae. Crush to Drink.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
