@@ -1,0 +1,18 @@
+# Render blueprint: deploys the site as a free static site.
+# Render → New → Blueprint → pick this repository; it builds with Vite and serves dist/.
+services:
+  - type: web
+    name: fruitbae-karur
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      # images, the 3D model and JS/CSS: cache for a day (images keep their names when re-generated)
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
