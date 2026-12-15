@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { SLIDES, SLOTS } from '../data/content.js';
 import { EL, clamp, pad2 } from '../lib/util.js';
 import { load3D } from '../lib/three.js';
+import { ICE } from '../lib/burst.js';
 import { gsap, useMotion } from '../lib/motion.js';
 
 const DURATION = 6000;
@@ -219,7 +220,7 @@ export default function Hero({ started }) {
         </div>
 
         {has3d && (
-          <button className="icebtn" type="button" disabled={!iceLeft} onClick={() => { live.current.timer = 0; setIceLeft(viewer.current?.addIce(2) ?? 0); }}
+          <button className="icebtn" type="button" disabled={!iceLeft} data-fruits={iceLeft ? ICE : undefined} onClick={() => { live.current.timer = 0; setIceLeft(viewer.current?.addIce(2) ?? 0); }}
             aria-label={iceLeft ? 'Add more ice to the glass' : 'The glass is full of ice'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M8 9l3-2M9 14l5-4" /></svg>
             {iceLeft ? 'Add more ice' : 'Full of ice!'}

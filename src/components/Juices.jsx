@@ -11,6 +11,7 @@ import { edgeOf } from '../lib/dividers.js';
 import { gsap, useMotion } from '../lib/motion.js';
 import { StarFruitClose } from './Icons.jsx';
 import FruitBackdrop from './FruitBackdrop.jsx';
+import { ICE } from '../lib/burst.js';
 import { leaveModal, pushModal, useModalBack } from '../lib/history.js';
 
 const ROWS = [JUICES.filter((_, i) => i % 2 === 0), JUICES.filter((_, i) => i % 2 === 1)];
@@ -18,7 +19,7 @@ const ROWS = [JUICES.filter((_, i) => i % 2 === 0), JUICES.filter((_, i) => i % 
 function Product({ j, onOpen, hidden }) {
   return (
     <li className="jp" style={{ '--juice': j.color, '--juice2': j.color2 }} aria-hidden={hidden || undefined}>
-      <button className="jp__btn" type="button" data-fruits={j.fruit.join(',')} aria-haspopup="dialog" tabIndex={hidden ? -1 : undefined} onClick={e => onOpen(j, e.currentTarget)}>
+      <button className="jp__btn" type="button" aria-haspopup="dialog" tabIndex={hidden ? -1 : undefined} onClick={e => onOpen(j, e.currentTarget)}>
         <span className="jp__stage">
           <span className="jp__plinth" />
           <img className="jp__fruit jp__fruit--a" src={j.fruit[0]} alt="" loading="lazy" />
@@ -147,7 +148,7 @@ export default function Juices() {
       </section>
 
       {/* 3D juice viewer */}
-      <div className={'jv' + (closed ? ' is-closed' : '')} ref={dialog} role="dialog" aria-modal="true" aria-labelledby="jvName" hidden={!shown} onKeyDown={trapFocus}
+      <div className={'jv' + (closed ? ' is-closed' : '')} ref={dialog} data-fruits={juice?.fruit?.join(',') || undefined} role="dialog" aria-modal="true" aria-labelledby="jvName" hidden={!shown} onKeyDown={trapFocus}
         style={{ ...inset, ...(juice ? { '--jv1': `color-mix(in srgb, ${juice.color} 12%, #fff)`, '--jv2': juice.color } : {}) }}>
         <FruitBackdrop fruits={juice?.fruit || []} id={juice?.name} />
         <div className="jv__stage"><canvas className="jv__canvas" ref={canvas} /><p className="jv__status" hidden={!status}>{status}</p></div>
@@ -159,7 +160,7 @@ export default function Juices() {
           <p className="jv__hint">Drag to turn the glass · scroll or pinch to zoom</p>
           <div className="jv__actions">
             <button className="btn btn--brand" type="button" onClick={() => { viewer.current?.replay(); setIceLeft(12); }}>Pour again</button>
-            <button className="btn btn--ghost" type="button" disabled={!iceLeft} onClick={() => setIceLeft(viewer.current?.addIce(2) ?? 0)}>{iceLeft ? 'Add more ice' : 'Full of ice!'}</button>
+            <button className="btn btn--ghost" type="button" disabled={!iceLeft} data-fruits={iceLeft ? ICE : undefined} onClick={() => setIceLeft(viewer.current?.addIce(2) ?? 0)}>{iceLeft ? 'Add more ice' : 'Full of ice!'}</button>
             <a className="btn btn--ghost" {...ORDER_PROPS}>Order online</a>
           </div>
         </div>

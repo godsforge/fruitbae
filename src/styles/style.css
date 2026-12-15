@@ -926,8 +926,6 @@ html.icd-open, html.icd-open body { overflow: hidden; }
 /* fruit burst on product taps (src/lib/burst.js) */
 .fburst { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
 .fburst img { position: absolute; height: auto; filter: drop-shadow(0 8px 10px rgba(42,19,32,.25)); will-change: transform; }
-.tile[data-fruits] { cursor: pointer; }
-.tile[data-fruits]:active { scale: .98; transition: scale .2s; }
 
 /* fruit backdrop behind the juice 3D view and the ice cream close-up (FruitBackdrop.jsx) */
 .fbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }

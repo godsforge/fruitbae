@@ -4,7 +4,8 @@
 import { EL, reduceMotion } from './util.js';
 
 const COUNT = 9, MAX_LIVE = 40;
-// thrown by a click anywhere that isn't a product
+// thrown by a click anywhere else on the home screen
+export const ICE = 'assets/img/ice-cube.webp';
 const MIXED = ['strawberry', 'orange-slice', 'lime', 'cherry', 'kiwi', 'watermelon', 'mango', 'grapes', 'pineapple'];
 let layer = null, live = 0;
 
@@ -52,13 +53,14 @@ export function fruitBurst(x, y, fruits) {
 export function installFruitBurst() {
   const onDown = e => {
     if (e.button > 0 || !e.target.closest) return;
+    // never while grabbing a 3D glass to turn it, closing a view, typing, or during the loading screen
+    if (e.target.closest('canvas, input, textarea, select, .jv__close, .jw:not(.gone)')) return;
+    // anything carrying data-fruits throws those (mouse or touch): the hero arrows, the "Add more ice" buttons
+    // (ice cubes), and the whole open juice page (its own fruit)
     const el = e.target.closest('[data-fruits]');
-    // a product throws its own fruit (mouse or touch)
     if (el) return fruitBurst(e.clientX, e.clientY, el.dataset.fruits.split(',').map(s => s.trim()).filter(Boolean));
-    // anywhere else: a mixed handful, mouse only — on phones a touch also starts a scroll — and never while
-    // grabbing a 3D glass to turn it, typing, or during the loading screen
-    if (e.pointerType !== 'mouse') return;
-    if (e.target.closest('canvas, input, textarea, select, .jw:not(.gone), .ice, .icd')) return;   // .ice/.icd: no fruit on the ice cream page
+    // elsewhere on the home screen only: a mixed handful, mouse only — on phones a touch also starts a scroll
+    if (e.pointerType !== 'mouse' || !e.target.closest('#home')) return;
     fruitBurst(e.clientX, e.clientY, MIXED.slice().sort(() => Math.random() - 0.5));   // a different mix each click
   };
   // keyboard: Enter / Space on a product bursts from its centre
