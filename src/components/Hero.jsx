@@ -145,6 +145,7 @@ export default function Hero({ started }) {
   });
 
   const s = SLIDES[Math.max(0, idx)];
+  const slideFruit = [...new Set(s.fruits.map(f => f[0]))].join(',');   // fruit that pops when the arrows are tapped
   return (
     <section ref={hero} className="hero" id="home" aria-roledescription="carousel" aria-label="Featured juices">
       <div className={'stage' + (has3d ? ' has-3d' : '')} ref={stage} onMouseEnter={() => { live.current.paused = true; }} onMouseLeave={() => { live.current.paused = false; }}
@@ -191,7 +192,7 @@ export default function Hero({ started }) {
         </div>
 
         {has3d && (
-          <button className="icebtn" type="button" disabled={!iceLeft} onClick={() => { live.current.timer = 0; setIceLeft(viewer.current?.addIce(2) ?? 0); }}
+          <button className="icebtn" type="button" data-fruits="lime,mint,cherry" disabled={!iceLeft} onClick={() => { live.current.timer = 0; setIceLeft(viewer.current?.addIce(2) ?? 0); }}
             aria-label={iceLeft ? 'Add more ice to the glass' : 'The glass is full of ice'}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M8 9l3-2M9 14l5-4" /></svg>
             {iceLeft ? 'Add more ice' : 'Full of ice!'}
@@ -201,8 +202,8 @@ export default function Hero({ started }) {
         <div className="ctrl">
           <span className="ctrl__count"><b>{pad2(Math.max(0, idx) + 1)}</b> / <span>{pad2(len)}</span></span>
           <div className="ctrl__bar"><span ref={bar} /></div>
-          <button className="ctrl__btn" aria-label="Previous flavour" onClick={() => go(live.current.idx - 1)}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <button className="ctrl__btn" aria-label="Next flavour" onClick={() => go(live.current.idx + 1)}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+          <button className="ctrl__btn" data-fruits={slideFruit} aria-label="Previous flavour" onClick={() => go(live.current.idx - 1)}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button className="ctrl__btn" data-fruits={slideFruit} aria-label="Next flavour" onClick={() => go(live.current.idx + 1)}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
 
         <div className="scroll-hint" aria-hidden="true"><span />Scroll</div>

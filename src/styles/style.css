@@ -92,7 +92,7 @@ em { font-style: italic; }
 @property --hole { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
 @property --flood { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
 html.is-loading, html.is-loading body { overflow: hidden; }
-.jw { position: fixed; inset: 0; z-index: 100; overflow: hidden; isolation: isolate;
+.jw { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 100; overflow: hidden; isolation: isolate;   /* exactly the visible screen, so the logo lands dead centre on phones */
   --j1: #ff5c7a; --j2: #d1123f; --p: 0;
   background: radial-gradient(120% 80% at 50% 0%, #fff 0%, #fff4ec 45%, #ffe3d6 100%); }
 .jw.gone { display: none; }
@@ -130,8 +130,8 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .jw.is-burst .jw__orb { transition: translate 1s cubic-bezier(.5,0,.75,0), opacity .9s .2s, scale 1s; translate: calc(-50% + var(--x) * 90vw) calc(-50% + var(--y) * 70vh); scale: 1.6; opacity: 0; }
 .jw.is-burst .jw__meter { scale: 1.06; }
 /* brand + message */
-.jw__brand { position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(22px, 5vh, 52px); z-index: 5; display: flex; align-items: center; gap: 14px; transition: opacity .5s, transform .6s var(--ease); }
-.jw__brand img { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 10px 24px -10px rgba(236,42,139,.6); }
+.jw__brand { position: absolute; left: calc(12px + var(--gutter)); top: 24px; min-height: 44px; z-index: 5; display: flex; align-items: center; gap: 14px; transition: opacity .5s, transform .6s var(--ease); }
+.jw__brand img { flex: none; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 10px 24px -10px rgba(236,42,139,.6); }
 .jw__brand b { display: block; font-weight: 800; letter-spacing: .16em; font-size: 13px; color: var(--ink); }
 .jw__brand sup { font-size: 8px; }
 .jw__brand span { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; min-height: 1.3em; }
@@ -165,7 +165,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 6%));
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 6%));
   transition: --flood 1s cubic-bezier(.7,0,.25,1); }
-.jw__pour img { width: clamp(110px, 14vw, 170px); border-radius: 50%; transform: scale(0) rotate(-40deg);
+.jw__pour img { width: clamp(120px, 14vw, 170px); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%;   /* always a true circle */ transform: scale(0) rotate(-40deg);
   box-shadow: 0 0 0 14px rgba(255,255,255,.18), 0 0 0 30px rgba(255,255,255,.08), 0 30px 60px -20px rgba(0,0,0,.35); transition: transform .8s var(--spring) .45s, opacity .4s; }
 .jw.is-flood .jw__pour { --flood: 150%; }
 .jw.is-flood .jw__pour img { transform: scale(1) rotate(0); }
@@ -179,8 +179,9 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .jw__orb { --R: 44vw; --vy: 1.55; }
   .jw__orbit, .jw__meter { top: 50%; }
   .jw__word { top: 9%; }
-  .jw__brand img { width: 42px; height: 42px; }
-  .jw__brand { bottom: auto; top: 20px; }
+  .jw__brand { gap: 10px; }
+  .jw__brand b { font-size: 12px; letter-spacing: .12em; }
+  .jw__brand span { font-size: 12.5px; }
   .jw__pct { font-size: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -199,6 +200,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .b3 { width: 30vmax; height: 30vmax; left: 40%; top: 50%; background: var(--deep); opacity: .35; animation: drift 26s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
 main, .foot { position: relative; }
+main, .foot { overflow-x: clip; }   /* off-screen slide-ins and bubbles must never widen the page on phones */
 main > section:not(.hero), .ribbon, .foot { background: var(--cream); }
 
 /* =========================================================
@@ -300,7 +302,7 @@ main > section:not(.hero), .ribbon, .foot { background: var(--cream); }
 .glass__img { width: 100%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.28)); position: relative; z-index: 1; }
 .glass__img.is-wide { width: 135%; }
 /* live 3D glass: wider and taller than the photo slot so falling fruit has room */
-.hero3d { position: absolute; left: 50%; bottom: 2%; width: 260%; height: 165%; transform: translateX(-50%); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
+.hero3d { --ext: 0; position: absolute; left: 50%; bottom: 2%; width: 260%; height: calc(165% * (1 + var(--ext))); transform: translateX(-50%); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
 .stage.has-3d .hero3d { opacity: 1; }
 .stage.has-3d .glass { visibility: hidden; }
 .glass__shine { position: absolute; inset: 6% 18% 10% auto; width: 12%; border-radius: 20px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0)); z-index: 2; mix-blend-mode: screen; animation: shine 4s ease-in-out infinite; }
@@ -687,6 +689,7 @@ main > section.ice, .ice { position: relative; overflow: hidden; padding: 170px 
 }
 @media (max-width: 900px) {
   .nav { left: 22px; right: 22px; }
+  .jw__brand { left: 22px; }
   .burger { display: block; }
   .nav__actions .btn { display: none; }
   .nav__links {
@@ -701,6 +704,7 @@ main > section.ice, .ice { position: relative; overflow: hidden; padding: 170px 
   .tags { top: 15%; right: auto; left: 50%; transform: translateX(-50%); }
   .words { top: 36%; }
   .glasses { --gw: min(30vw, 22vh, 230px); bottom: 21%; }
+  .hero3d { --ext: .9; }   /* canvas extends upward past the screen top; framing stays the same (juice3d.js) */
   .pcard { left: 14px; right: 14px; bottom: 14px; width: auto; grid-template-columns: auto 1fr; }
   .pcard__stats { display: none; }
   .badge { display: none; }
@@ -740,6 +744,7 @@ main > section.ice, .ice { position: relative; overflow: hidden; padding: 170px 
   .hero { padding: 8px; }
   .stage { border-radius: 22px; }
   .nav { top: 18px; left: 16px; right: 16px; }
+  .jw__brand { top: 18px; left: 16px; }
   .nav__brand span { font-size: 14px; }
   .tags li { padding: 6px 11px; font-size: 11.5px; }
   .glasses { --gw: min(38vw, 21vh); }
@@ -903,4 +908,15 @@ html.icd-open, html.icd-open body { overflow: hidden; }
 .icebtn:active:not(:disabled) { transform: scale(.95); }
 .icebtn:disabled { opacity: .6; cursor: default; }
 @media (max-width: 760px) { .icebtn { bottom: auto; top: calc(100% - 14px - var(--pcard-h, 0px) - 62px); left: 22px; translate: none; height: 40px; font-size: 13px; } }
+@media (max-width: 560px) {
+  .icebtn { left: 50%; translate: -50% 0; top: calc(100% - 14px - var(--pcard-h, 0px) - 116px); }
+  .ctrl { left: 18px; right: 18px; justify-content: flex-end; }
+  .ctrl__count { margin-right: auto; }
+}
 
+
+/* fruit burst on product taps (src/lib/burst.js) */
+.fburst { position: fixed; inset: 0; z-index: 300; pointer-events: none; overflow: hidden; }
+.fburst img { position: absolute; height: auto; filter: drop-shadow(0 8px 10px rgba(42,19,32,.25)); will-change: transform; }
+.tile[data-fruits] { cursor: pointer; }
+.tile[data-fruits]:active { scale: .98; transition: scale .2s; }

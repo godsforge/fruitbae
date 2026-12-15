@@ -7,6 +7,9 @@ import { EL } from '../lib/util.js';
 import { edgeOf } from '../lib/dividers.js';
 import { ScrollTrigger, gsap, rise, useMotion } from '../lib/motion.js';
 
+// the fruit that pops out when a menu tile is tapped
+const TILE_FRUIT = { 't-a': 'ic-sundae,cherry,strawberry', 't-b': 'strawberries,kiwi,mango', 't-c': 'ic-mocha,ic-chocchip', 't-d': 'ic-chocolate,strawberry,cherries', 't-e': 'strawberry,cherry,orange-slice', 't-f': 'mango,orange-slice', 't-g': 'lime,mint,orange-slice' };
+
 export default function Menu() {
   const sec = useRef(null);
   useMotion(sec, root => {
@@ -46,7 +49,7 @@ export default function Menu() {
         </div>
         <div className="bento">
           {TILES.map(t => (
-            <figure key={t.cls} className={'tile ' + t.cls} style={{ '--d': t.d, '--c': t.c }}>
+            <figure key={t.cls} className={'tile ' + t.cls} data-fruits={TILE_FRUIT[t.cls]} style={{ '--d': t.d, '--c': t.c }}>
               <img src={t.img} alt={t.alt} loading="lazy" />
               <figcaption><b>{t.title}</b><span>{t.sub}</span></figcaption>
             </figure>

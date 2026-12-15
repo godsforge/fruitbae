@@ -11,6 +11,10 @@ import { StarFruitClose } from './Icons.jsx';
 import { leaveModal, pushModal, useModalBack } from '../lib/history.js';
 import { startScroll, stopScroll } from '../lib/scroll.js';
 
+// what pops out when a flavour is tapped: the scoop itself plus its fruit
+const ICE_FRUIT = { 'ic-strawberry': 'strawberry,strawberries', 'ic-bubblegum': 'cherry', 'ic-mocha': 'ic-chocchip', 'ic-chocchip': 'cherry', 'ic-chocolate': 'strawberry,cherries', 'ic-sundae': 'cherry,cherries' };
+const iceFruit = s => s.img + ',' + (ICE_FRUIT[s.img] || 'cherry');
+
 export default function IceCream() {
   const [cur, setCur] = useState(0);
   const [out, setOut] = useState(-1);          // the scoop that is leaving
@@ -132,7 +136,7 @@ export default function IceCream() {
           </div>
           <div className="ice__actions">
             <a className="btn btn--brand" {...ORDER_PROPS}>Order a scoop</a>
-            <button className="btn btn--ghost" type="button" onClick={openDetail} aria-haspopup="dialog">See it up close</button>
+            <button className="btn btn--ghost" type="button" data-fruits={iceFruit(f)} onClick={openDetail} aria-haspopup="dialog">See it up close</button>
           </div>
         </div>
 
@@ -143,14 +147,14 @@ export default function IceCream() {
               <img key={s.img} className={'ice__scoop' + (i === cur && on === cur ? ' on' : '') + (i === out ? ' out' : '')} src={EL(s.img)} alt={s.name + ' ice cream'} loading="lazy" />
             ))}
           </div>
-          <button className="ice__open" type="button" onClick={openDetail} aria-label={`See ${f.name} up close`} />
+          <button className="ice__open" type="button" data-fruits={iceFruit(f)} onClick={openDetail} aria-label={`See ${f.name} up close`} />
           <span className="ice__plate" aria-hidden="true" />
           <svg className="ice__puddle" viewBox="0 0 300 60" aria-hidden="true"><path d="M20 30 C20 10 80 8 150 10 C220 8 282 12 280 30 C282 48 240 46 220 52 C200 58 190 44 160 50 C130 56 120 46 90 52 C60 58 20 50 20 30 Z" /></svg>
         </div>
 
         <div className="ice__picker" role="tablist" aria-label="Choose a flavour">
           {ICE.map((s, i) => (
-            <button key={s.img} className="ice__pick" type="button" role="tab" aria-label={s.name} aria-selected={i === cur} onClick={() => { show(i); timer.current = 0; }}>
+            <button key={s.img} className="ice__pick" type="button" data-fruits={iceFruit(s)} role="tab" aria-label={s.name} aria-selected={i === cur} onClick={() => { show(i); timer.current = 0; }}>
               <img src={EL(s.img)} alt="" loading="lazy" /><span>{s.name}</span>
             </button>
           ))}

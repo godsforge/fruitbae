@@ -501,11 +501,25 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    // --ext: the canvas is taller than the shot by this fraction, all of it added on top, so the
+    // glass keeps its framing while the pour can fall in from above the screen edge (hero on phones)
+    const ext = parseFloat(getComputedStyle(canvas).getPropertyValue('--ext')) || 0, baseH = h / (1 + ext);
+    camera.aspect = w / baseH;
+    if (ext) camera.setViewOffset(w, baseH, 0, baseH - h, w, h); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
     const dist = showcase ? 14.5 : w / h < 0.8 ? 15 : 11.5;
     camera.position.sub(controls.target).setLength(dist).add(controls.target);
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas);
+  // world height where the top edge of the canvas meets the pour line (a vertical line through the
+  // glass centre, on the plane facing the camera) — the stream starts there, never in mid-air
+  const _ray = new THREE.Raycaster(), _pl = new THREE.Plane(), _hit = new THREE.Vector3(), _n = new THREE.Vector3();
+  function streamTop() {
+    _ray.setFromCamera({ x: 0, y: 1 }, camera);
+    _n.set(camera.position.x, 0, camera.position.z).normalize();
+    _pl.setFromNormalAndCoplanarPoint(_n, _hit.set(0, 0, 0));
+    return _ray.ray.intersectPlane(_pl, _hit) ? _hit.y + 0.5 : H + 3;
+  }
 
   // once the glass is full: the half orange lands on the rim, then the straw, then the umbrella
   function garnishStep(dt, lvl, pouring) {
@@ -547,7 +561,7 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
     // pour stream lands on the rising surface
     stream.visible = pouring;
     if (pouring) {
-      const top = H + 3, len = top - yTop;
+      const top = Math.max(H + 3, streamTop()), len = top - yTop;   // from the top edge of the picture
       stream.scale.set(1 + Math.sin(now * 30) * 0.08, len, 1 + Math.cos(now * 26) * 0.08);
       stream.position.set(0.04, yTop + len / 2, 0);
       if (Math.random() < 0.5) bubble((Math.random() - .5) * 0.3, BASE + 0.05 + Math.random() * (yTop - BASE) * 0.4, (Math.random() - .5) * 0.3, 0.012 + Math.random() * 0.02);

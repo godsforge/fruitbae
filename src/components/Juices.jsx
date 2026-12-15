@@ -17,7 +17,7 @@ const ROWS = [JUICES.filter((_, i) => i % 2 === 0), JUICES.filter((_, i) => i % 
 function Product({ j, onOpen, hidden }) {
   return (
     <li className="jp" style={{ '--juice': j.color, '--juice2': j.color2 }} aria-hidden={hidden || undefined}>
-      <button className="jp__btn" type="button" aria-haspopup="dialog" tabIndex={hidden ? -1 : undefined} onClick={e => onOpen(j, e.currentTarget)}>
+      <button className="jp__btn" type="button" data-fruits={j.fruit.join(',')} aria-haspopup="dialog" tabIndex={hidden ? -1 : undefined} onClick={e => onOpen(j, e.currentTarget)}>
         <span className="jp__stage">
           <span className="jp__plinth" />
           <img className="jp__fruit jp__fruit--a" src={j.fruit[0]} alt="" loading="lazy" />

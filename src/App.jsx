@@ -5,6 +5,7 @@ import { getLenis, initLenis, scrollToEl } from './lib/scroll.js';
 import { TRANS, installWheelTransitions, juiceGo } from './lib/transitions.js';
 import { reduceMotion } from './lib/util.js';
 import { gsap, linkLenis, refreshMotion, useMotion } from './lib/motion.js';
+import { installFruitBurst } from './lib/burst.js';
 import { modalOpen, pushSection } from './lib/history.js';
 import Loader from './components/Loader.jsx';
 import Nav from './components/Nav.jsx';
@@ -35,6 +36,8 @@ function Ribbon() {
 export default function App() {
   const [started, setStarted] = useState(false);     // the loader has opened onto the page
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => installFruitBurst(), []);   // fruit pops out of every product tapped (data-fruits)
 
   // smooth scroll, held still while the loader plays
   useEffect(() => {
