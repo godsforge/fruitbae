@@ -133,7 +133,6 @@ export default function IceCream() {
           <div className="ice__info" ref={info} aria-live="polite">
             <h3>{f.name}</h3>
             <p>{f.desc}</p>
-            <ul className="ice__tags">{f.tags.map(t => <li key={t}>{t}</li>)}</ul>
           </div>
           <div className="ice__actions">
             <a className="btn btn--brand" {...ORDER_PROPS}>Order a scoop</a>
@@ -173,7 +172,6 @@ export default function IceCream() {
             <p className="eyebrow">Scoop {String(cur + 1).padStart(2, '0')} / {String(ICE.length).padStart(2, '0')}</p>
             <h2 className="icd__name">{f.name}</h2>
             <p className="icd__desc">{f.desc}</p>
-            <ul className="ice__tags">{f.tags.map(t => <li key={t}>{t}</li>)}</ul>
             <div className="icd__actions">
               <a className="btn btn--brand" {...ORDER_PROPS}>Order this scoop</a>
               <div className="icd__nav">
