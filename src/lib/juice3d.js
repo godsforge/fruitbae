@@ -175,8 +175,8 @@ function umbrellaTexture() {
 
 export async function createViewer(canvas, { onProgress, showcase = false, extras = showcase } = {}) {  const LEAD = showcase ? 0.25 : 0.6;                       // empty glass on screen before the pour starts
   const STAG = showcase ? 0.22 : 0.3;                       // gap between fruit pieces
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: showcase, powerPreference: 'high-performance' });
-  if (showcase) renderer.setClearColor(0x000000, 0);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0x000000, 0);                      // see-through: the page's fruit backdrop shows behind the glass
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;               // keep juice colours true to the brand palette
@@ -212,7 +212,7 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
   const caustic = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4),
     new THREE.MeshBasicMaterial({ map: causticTexture(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   caustic.rotation.x = -Math.PI / 2; caustic.position.set(-0.9, 0.003, -1.1);
-  if (!showcase) scene.add(caustic);                        // additive light patch needs an opaque background
+  // (the additive caustic light patch needs an opaque background, so it stays off on the see-through canvas)
 
   // ---------- model ----------
   const gltf = await loadGLB();
@@ -484,7 +484,6 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
     juiceMat.roughness = 0.1;
     dropMat.color.copy(c);
     caustic.material.color.copy(c).lerp(new THREE.Color('#ffffff'), 0.35);
-    if (!showcase) scene.background = new THREE.Color(mixSRGB(c1, 0.12));    // identical to the CSS panel colour
   }
 
   function pour() {

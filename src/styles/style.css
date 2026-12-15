@@ -920,3 +920,19 @@ html.icd-open, html.icd-open body { overflow: hidden; }
 .fburst img { position: absolute; height: auto; filter: drop-shadow(0 8px 10px rgba(42,19,32,.25)); will-change: transform; }
 .tile[data-fruits] { cursor: pointer; }
 .tile[data-fruits]:active { scale: .98; transition: scale .2s; }
+
+/* fruit backdrop behind the juice 3D view and the ice cream close-up (FruitBackdrop.jsx) */
+.fbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.jv > :not(.fbg), .icd > :not(.fbg) { position: relative; z-index: 1; }
+.jv > .jv__close, .icd > .jv__close { position: absolute; z-index: 3; }
+.fbg__item { position: absolute; width: var(--s); translate: -50% -50%; opacity: var(--o); filter: blur(var(--b));
+  animation: fbgIn .9s var(--spring) var(--d) both; }
+.fbg__item img { display: block; width: 100%; height: auto; rotate: var(--r); filter: drop-shadow(0 14px 16px rgba(42,19,32,.2));
+  animation: fbgFloat var(--ft) ease-in-out var(--fd) infinite alternate; }
+@keyframes fbgIn { from { opacity: 0; scale: .2; translate: -50% 10%; } }
+@keyframes fbgFloat { from { transform: translateY(-8px) rotate(-6deg); } to { transform: translateY(10px) rotate(7deg); } }
+@media (max-width: 900px) {
+  .fbg__item { width: calc(var(--s) * 1.25); }
+  .fbg__item:nth-child(2), .fbg__item:nth-child(3), .fbg__item:nth-child(6), .fbg__item:nth-child(8), .fbg__item:nth-child(9), .fbg__item:nth-child(10), .fbg__item:nth-child(11) { display: none; }   /* the text fills the lower half on phones */
+}
+@media (prefers-reduced-motion: reduce) { .fbg__item, .fbg__item img { animation: none; } }

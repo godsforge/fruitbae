@@ -10,6 +10,7 @@ import { startScroll, stopScroll } from '../lib/scroll.js';
 import { edgeOf } from '../lib/dividers.js';
 import { gsap, useMotion } from '../lib/motion.js';
 import { StarFruitClose } from './Icons.jsx';
+import FruitBackdrop from './FruitBackdrop.jsx';
 import { leaveModal, pushModal, useModalBack } from '../lib/history.js';
 
 const ROWS = [JUICES.filter((_, i) => i % 2 === 0), JUICES.filter((_, i) => i % 2 === 1)];
@@ -148,6 +149,7 @@ export default function Juices() {
       {/* 3D juice viewer */}
       <div className={'jv' + (closed ? ' is-closed' : '')} ref={dialog} role="dialog" aria-modal="true" aria-labelledby="jvName" hidden={!shown} onKeyDown={trapFocus}
         style={{ ...inset, ...(juice ? { '--jv1': `color-mix(in srgb, ${juice.color} 12%, #fff)`, '--jv2': juice.color } : {}) }}>
+        <FruitBackdrop fruits={juice?.fruit || []} id={juice?.name} />
         <div className="jv__stage"><canvas className="jv__canvas" ref={canvas} /><p className="jv__status" hidden={!status}>{status}</p></div>
         <div className="jv__info">
           <p className="eyebrow">Fresh from the juice bar</p>

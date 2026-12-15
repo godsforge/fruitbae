@@ -8,6 +8,7 @@ import { EL, reduceMotion, replayClass } from '../lib/util.js';
 import { edgeOf } from '../lib/dividers.js';
 import { gsap, rise, useMotion } from '../lib/motion.js';
 import { StarFruitClose } from './Icons.jsx';
+import FruitBackdrop from './FruitBackdrop.jsx';
 import { leaveModal, pushModal, useModalBack } from '../lib/history.js';
 import { startScroll, stopScroll } from '../lib/scroll.js';
 
@@ -163,6 +164,7 @@ export default function IceCream() {
 
       {detail && createPortal(
         <div className="icd" ref={dlg} role="dialog" aria-modal="true" aria-label={f.name} style={{ '--ic1': f.c1, '--ic2': f.c2 }}>
+          <FruitBackdrop fruits={iceFruit(f).split(',')} id={f.img} />
           <div className="icd__visual">
             <span className="icd__halo" aria-hidden="true" />
             <img className="icd__img" ref={dImg} src={EL(f.img)} alt={f.name + ' ice cream'} />
