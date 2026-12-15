@@ -1,4 +1,5 @@
 // All page content in one place — edit text, prices-free juice list, flavours here.
+import { versioned } from '../lib/util.js';
 
 export const NAV = [
   ['home', 'Home'], ['juices', 'Juices'], ['story', 'Our Crush'], ['menu', 'Menu'], ['icecream', 'Ice Cream'], ['visit', 'Visit']
@@ -60,7 +61,7 @@ export const RIBBON = [['Crush to Drink', 'watermelon'], ['Fresh Juices', 'orang
 
 /* ---------------- juice grid (opens the 3D glass) ---------------- */
 // juice products: cut-out glass (assets/juices), the fruit shown with it, and the 3D-pour settings
-const J = n => `assets/juices/${n}.webp`, F = n => `assets/hd/${n}.webp`;
+const J = n => versioned(`assets/juices/${n}.webp`), F = n => versioned(`assets/hd/${n}.webp`);
 export const JUICES = [
   { juice: 'watermelon', name: 'Watermelon Cooler', color: '#e8355a', color2: '#ff6b88', img: J('watermelon'), fruit: [F('watermelon'), F('mint')], alt: 'Watermelon juice', desc: 'Summer in a glass — watermelon, lime and a few mint leaves.', chips: ['Hydrating', 'Minty'] },
   { juice: 'orange', name: 'Orange Burst', color: '#f7931e', color2: '#ffb347', img: J('orange'), fruit: [F('orange'), F('orange-slice')], alt: 'Fresh orange juice', desc: 'Bright, tangy citrus squeezed into a sunny, pulpy pour.', chips: ['Zesty', 'Vitamin C'] },

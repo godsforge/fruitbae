@@ -1,5 +1,7 @@
 // small shared helpers
-export const EL = n => `assets/hd/${n}.webp`;                 // real HD fruit / ice-cream cut-outs
+// cache-busting: ?v=<content hash> from vite.config.js, so a re-generated image isn't served stale
+export const versioned = p => (__ASSET_V__[p] ? `${p}?v=${__ASSET_V__[p]}` : p);
+export const EL = n => versioned(`assets/hd/${n}.webp`);      // real HD fruit / ice-cream cut-outs
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const pad2 = n => String(n).padStart(2, '0');

@@ -9,7 +9,7 @@ services:
     staticPublishPath: ./dist
     pullRequestPreviewsEnabled: false
     headers:
-      # images, the 3D model and JS/CSS: cache for a day (images keep their names when re-generated)
+      # images, the 3D model and JS/CSS: cache for a day (cut-outs carry ?v=<content hash>, see vite.config.js)
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=86400
