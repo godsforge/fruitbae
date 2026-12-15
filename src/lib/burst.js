@@ -4,9 +4,8 @@
 import { EL, reduceMotion } from './util.js';
 
 const COUNT = 9, MAX_LIVE = 40;
-// thrown by a click anywhere else on the home screen
+// thrown by the "Add more ice" buttons
 export const ICE = 'assets/img/ice-cube.webp';
-const MIXED = ['strawberry', 'orange-slice', 'lime', 'cherry', 'kiwi', 'watermelon', 'mango', 'grapes', 'pineapple'];
 let layer = null, live = 0;
 
 function getLayer() {
@@ -55,13 +54,13 @@ export function installFruitBurst() {
     if (e.button > 0 || !e.target.closest) return;
     // never while grabbing a 3D glass to turn it, closing a view, typing, or during the loading screen
     if (e.target.closest('canvas, input, textarea, select, .jv__close, .jw:not(.gone)')) return;
-    // anything carrying data-fruits throws those (mouse or touch): the hero arrows, the "Add more ice" buttons
-    // (ice cubes), and the whole open juice page (its own fruit)
+    // anything carrying data-fruits throws those: the "Add more ice" buttons (ice cubes), the whole home screen and
+    // the whole open juice page (the fruit in that juice's name)
     const el = e.target.closest('[data-fruits]');
-    if (el) return fruitBurst(e.clientX, e.clientY, el.dataset.fruits.split(',').map(s => s.trim()).filter(Boolean));
-    // elsewhere on the home screen only: a mixed handful, mouse only — on phones a touch also starts a scroll
-    if (e.pointerType !== 'mouse' || !e.target.closest('#home')) return;
-    fruitBurst(e.clientX, e.clientY, MIXED.slice().sort(() => Math.random() - 0.5));   // a different mix each click
+    if (!el) return;
+    // a page section (the home screen) only bursts for the mouse: on phones a touch there also starts a scroll
+    if (el.tagName === 'SECTION' && e.pointerType !== 'mouse' && !e.target.closest('button')) return;
+    fruitBurst(e.clientX, e.clientY, el.dataset.fruits.split(',').map(s => s.trim()).filter(Boolean));
   };
   // keyboard: Enter / Space on a product bursts from its centre
   const onKey = e => {

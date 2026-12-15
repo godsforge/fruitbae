@@ -96,6 +96,7 @@ const NAME_FRUIT = {
   'Strawberry Shake': [F('strawberries'), F('strawberry')]
 };
 for (const j of JUICES) j.burst = NAME_FRUIT[j.name] || j.fruit;
+export const juiceBurst = name => NAME_FRUIT[name] || [];
 
 /* ---------------- Our Crush steps ---------------- */
 export const STEPS = [

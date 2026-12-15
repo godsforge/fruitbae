@@ -1,6 +1,6 @@
 /* HERO — flavour slider: giant words, floating real fruit, and a live 3D juice glass */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SLIDES, SLOTS } from '../data/content.js';
+import { SLIDES, SLOTS, juiceBurst } from '../data/content.js';
 import { EL, clamp, pad2 } from '../lib/util.js';
 import { load3D } from '../lib/three.js';
 import { ICE } from '../lib/burst.js';
@@ -173,9 +173,9 @@ export default function Hero({ started }) {
   });
 
   const s = SLIDES[Math.max(0, idx)];
-  const slideFruit = [...new Set(s.fruits.map(f => f[0]))].join(',');   // fruit that pops when the arrows are tapped
+  const slideFruit = juiceBurst(s.name).join(',');   // a click anywhere on the home screen throws the fruit in this juice's name
   return (
-    <section ref={hero} className="hero" id="home" aria-roledescription="carousel" aria-label="Featured juices">
+    <section ref={hero} className="hero" id="home" data-fruits={slideFruit} aria-roledescription="carousel" aria-label="Featured juices">
       <div className={'stage' + (has3d ? ' has-3d' : '')} ref={stage} onMouseEnter={() => { live.current.paused = true; }} onMouseLeave={() => { live.current.paused = false; }}
         onPointerMove={onPointerMove} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <div className="stage__bg" />
