@@ -78,6 +78,25 @@ export const JUICES = [
   { juice: 'strawberry', name: 'Strawberry Shake', color: '#e98a96', color2: '#ffc0c8', img: J('strawberry-shake'), fruit: [F('strawberries'), F('strawberry')], alt: 'Strawberry milkshake', desc: 'Fresh strawberries shaken thick and pink with chilled milk.', chips: ['Thick', 'Berry'] }
 ];
 
+// what a click inside an open juice page throws: just the fruit in the juice's name
+// (no apple cut-out yet, so Carrot Apple Glow throws carrots; lime stands in for lemon)
+const NAME_FRUIT = {
+  'Watermelon Cooler': [F('watermelon')],
+  'Orange Burst': [F('orange'), F('orange-slice')],
+  'Papaya Velvet': [F('papaya'), F('papaya-2')],
+  'Grape Royale': [F('grapes')],
+  'Iced Lemon Tea': [F('lime'), F('lime-2')],
+  'Mango Magic': [F('mango')],
+  'Cold Coffee': ['assets/elements/svg/coffee-bean.svg'],
+  'Mango Passion': [F('mango'), J('passionfruit')],
+  'Strawberry Sunrise': [F('strawberry'), F('strawberries')],
+  'Carrot Apple Glow': [J('carrot')],
+  'Pomegranate Pineapple': [F('pomegranate'), F('pineapple')],
+  'Avocado Cream': [J('avocado')],
+  'Strawberry Shake': [F('strawberries'), F('strawberry')]
+};
+for (const j of JUICES) j.burst = NAME_FRUIT[j.name] || j.fruit;
+
 /* ---------------- Our Crush steps ---------------- */
 export const STEPS = [
   { n: '01', title: 'Pick', text: "Ripe watermelons, oranges, papayas, grapes and more — choose the fruit you're crushing on today.", color: '#ff5a76', fruits: ['watermelon', 'lime', 'strawberry', 'mint'] },

@@ -148,7 +148,7 @@ export default function Juices() {
       </section>
 
       {/* 3D juice viewer */}
-      <div className={'jv' + (closed ? ' is-closed' : '')} ref={dialog} data-fruits={juice?.fruit?.join(',') || undefined} role="dialog" aria-modal="true" aria-labelledby="jvName" hidden={!shown} onKeyDown={trapFocus}
+      <div className={'jv' + (closed ? ' is-closed' : '')} ref={dialog} data-fruits={juice?.burst?.join(',') || undefined} role="dialog" aria-modal="true" aria-labelledby="jvName" hidden={!shown} onKeyDown={trapFocus}
         style={{ ...inset, ...(juice ? { '--jv1': `color-mix(in srgb, ${juice.color} 12%, #fff)`, '--jv2': juice.color } : {}) }}>
         <FruitBackdrop fruits={juice?.fruit || []} id={juice?.name} />
         <div className="jv__stage"><canvas className="jv__canvas" ref={canvas} /><p className="jv__status" hidden={!status}>{status}</p></div>
