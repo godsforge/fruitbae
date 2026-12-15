@@ -58,7 +58,7 @@ export function installFruitBurst() {
     // anywhere else: a mixed handful, mouse only — on phones a touch also starts a scroll — and never while
     // grabbing a 3D glass to turn it, typing, or during the loading screen
     if (e.pointerType !== 'mouse') return;
-    if (e.target.closest('canvas, input, textarea, select, .jw:not(.gone)')) return;
+    if (e.target.closest('canvas, input, textarea, select, .jw:not(.gone), .ice, .icd')) return;   // .ice/.icd: no fruit on the ice cream page
     fruitBurst(e.clientX, e.clientY, MIXED.slice().sort(() => Math.random() - 0.5));   // a different mix each click
   };
   // keyboard: Enter / Space on a product bursts from its centre
