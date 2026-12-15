@@ -1,5 +1,6 @@
 // Lenis smooth scroll — one instance shared by the whole app
 import Lenis from 'lenis';
+import gsap from 'gsap';
 import { reduceMotion } from './util.js';
 
 let lenis = null;
@@ -8,8 +9,9 @@ export const getLenis = () => lenis;
 export function initLenis() {
   if (lenis || reduceMotion) return lenis;
   lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
+  // drive Lenis from GSAP's ticker: smooth scroll and every scroll animation update in the same frame
+  gsap.ticker.add(time => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
   return lenis;
 }
 

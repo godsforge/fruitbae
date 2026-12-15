@@ -36,7 +36,7 @@ export default function Hero({ started }) {
   useEffect(() => {
     if (!started) return;
     const t = setTimeout(() => go(0), 200);
-    let raf = 0, last = performance.now(), mx = 0, my = 0;
+    let raf = 0, last = performance.now(), mx = 0, my = 0, lastMx = '', lastMy = '', lastBar = '';
     const L = live.current;
     const tick = now => {
       const dt = now - last; last = now;
@@ -44,11 +44,15 @@ export default function Hero({ started }) {
         L.timer += dt;
         if (L.timer >= DURATION) { L.timer = 0; go(L.idx + 1); }
       }
-      if (bar.current) bar.current.style.transform = `scaleX(${clamp(L.timer / DURATION, 0, 1)})`;
-      mx += (L.tmx - mx) * .06; my += (L.tmy - my) * .06;          // lerped mouse parallax
-      stage.current.style.setProperty('--mx', mx.toFixed(3));
-      stage.current.style.setProperty('--my', my.toFixed(3));
       raf = requestAnimationFrame(tick);
+      if (scrollY > innerHeight * 1.2) return;                       // hero off screen: nothing to draw
+      const bx = clamp(L.timer / DURATION, 0, 1).toFixed(4);
+      if (bar.current && bx !== lastBar) { lastBar = bx; bar.current.style.transform = `scaleX(${bx})`; }
+      mx += (L.tmx - mx) * .06; my += (L.tmy - my) * .06;          // lerped mouse parallax
+      // writing these restyles the whole hero, so only when the eased value has really moved
+      const sx = mx.toFixed(3), sy = my.toFixed(3);
+      if (sx !== lastMx) { lastMx = sx; stage.current.style.setProperty('--mx', sx); }
+      if (sy !== lastMy) { lastMy = sy; stage.current.style.setProperty('--my', sy); }
     };
     raf = requestAnimationFrame(tick);
     const onVis = () => { last = performance.now(); };
@@ -64,11 +68,33 @@ export default function Hero({ started }) {
 
   // scroll offset for the hero's own parallax
   useEffect(() => {
-    const onScroll = () => { if (scrollY < innerHeight * 1.2) stage.current.style.setProperty('--sy', scrollY.toFixed(1)); };
-    onScroll();
+    let queued = 0, lastSy = '';
+    const update = () => {
+      queued = 0;
+      const v = Math.min(scrollY, innerHeight * 1.2).toFixed(1);   // stops at the same point it always reached
+      if (v !== lastSy) { lastSy = v; stage.current.style.setProperty('--sy', v); }
+    };
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
+    update();
     addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
+    return () => { cancelAnimationFrame(queued); removeEventListener('scroll', onScroll); };
   }, []);
+
+  // phones/tablets: the 3D canvas reaches above the screen so the pour falls from the top edge — but only just
+  // past it (60px), since every pixel above the stage is drawn and then clipped away
+  useEffect(() => {
+    const c = canvas.current; if (!c) return;
+    const fit = () => {
+      c.style.removeProperty('--ext');
+      if (innerWidth > 900) return;                                   // desktop: no extension needed
+      const g = c.parentElement, base = g.offsetHeight * 1.65;         // .hero3d is 165% of the glasses box
+      const bottomInStage = g.offsetTop + g.offsetHeight * 0.98;        // canvas sits 2% above the box bottom
+      if (base > 0) c.style.setProperty('--ext', Math.max(0, (bottomInStage + 60) / base - 1).toFixed(3));
+    };
+    fit();
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, [no3d]);
 
   // live 3D glass — loaded after the page has settled; if WebGL is missing the photo glasses stay
   useEffect(() => {
@@ -78,6 +104,7 @@ export default function Hero({ started }) {
       .then(v => {
         if (cancelled) return;
         viewer.current = v;
+        if (import.meta.env.DEV) window.__heroViewer = v;          // dev-only handle for performance checks
         const i = Math.max(0, live.current.idx), s = SLIDES[i];
         v.open({ c1: s.c.juice, c2: s.c.juice2, juice: s.key });
         io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.resume() : v.pause()));   // no drawing off screen

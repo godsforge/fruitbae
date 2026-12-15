@@ -15,21 +15,27 @@ export default function Story() {
 
   // scroll → fill level, % full and the active step
   useEffect(() => {
-    const onScroll = () => {
+    let queued = 0, lastFill = -1, lastStep = -1;
+    const update = () => {
+      queued = 0;
       const r = sec.current.getBoundingClientRect(), vh = innerHeight;
       live.current.visible = r.top < vh && r.bottom > 0;
       const sp = clamp(-r.top / (r.height - vh), 0, 1), fill = clamp(sp * 1.12, 0, 1);
-      liquid.current.style.setProperty('--fill', fill.toFixed(3));
-      pct.current.textContent = Math.round(fill * 100);
       const si = Math.min(2, Math.floor(sp * 3));
       live.current.step = si;
-      setStep(si);
-      liquid.current.style.setProperty('--lq', STEPS[si].color);
+      if (!live.current.visible && fill === lastFill && si === lastStep) return;   // off screen and settled: nothing to redraw
+      if (fill !== lastFill) {
+        lastFill = fill;
+        liquid.current.style.setProperty('--fill', fill.toFixed(3));
+        pct.current.textContent = Math.round(fill * 100);
+      }
+      if (si !== lastStep) { lastStep = si; setStep(si); liquid.current.style.setProperty('--lq', STEPS[si].color); }
     };
-    onScroll();
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
+    update();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
-    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+    return () => { cancelAnimationFrame(queued); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
 
   // a fruit drops into the glass every ~0.65 s while the section is on screen

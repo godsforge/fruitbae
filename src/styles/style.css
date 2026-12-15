@@ -193,11 +193,18 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 /* =========================================================
    BACKDROP (blurred colour field behind the hero card)
    ========================================================= */
-.backdrop { position: fixed; inset: 0; z-index: -1; background: var(--bg1); overflow: hidden; }
-.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .85; }
-.b1 { width: 60vmax; height: 60vmax; left: -15vmax; top: -20vmax; background: var(--bg2); animation: drift 18s ease-in-out infinite alternate; }
-.b2 { width: 45vmax; height: 45vmax; right: -10vmax; bottom: -15vmax; background: var(--juice2); animation: drift 22s ease-in-out infinite alternate-reverse; }
-.b3 { width: 30vmax; height: 30vmax; left: 40%; top: 50%; background: var(--deep); opacity: .35; animation: drift 26s ease-in-out infinite alternate; }
+.backdrop { position: fixed; inset: 0; z-index: -1; background: var(--bg1); overflow: hidden; transform: translateZ(0); }   /* own layer: scrolling never repaints the blur */
+/* Soft colour blobs. Each is a solid disc blurred by 70px — drawn directly as a radial gradient with the same
+   Gaussian edge (erf falloff, sigma 70px) instead of a blur filter, so colour fades and drifting never re-blur
+   a huge layer every frame. The box grows by 175px on each side to hold the soft edge; its centre is unchanged. */
+.blob { position: absolute; box-sizing: content-box; padding: 175px; margin: -175px; opacity: .85;
+  background: radial-gradient(circle closest-side, var(--c) 0, var(--c) calc(100% - 315px),
+    color-mix(in srgb, var(--c) 84%, transparent) calc(100% - 245px), color-mix(in srgb, var(--c) 69%, transparent) calc(100% - 210px),
+    color-mix(in srgb, var(--c) 50%, transparent) calc(100% - 175px), color-mix(in srgb, var(--c) 31%, transparent) calc(100% - 140px),
+    color-mix(in srgb, var(--c) 16%, transparent) calc(100% - 105px), color-mix(in srgb, var(--c) 2.3%, transparent) calc(100% - 35px), transparent 100%); }
+.b1 { --c: var(--bg2); width: 60vmax; height: 60vmax; left: -15vmax; top: -20vmax; animation: drift 18s ease-in-out infinite alternate; }
+.b2 { --c: var(--juice2); width: 45vmax; height: 45vmax; right: -10vmax; bottom: -15vmax; animation: drift 22s ease-in-out infinite alternate-reverse; }
+.b3 { --c: var(--deep); width: 30vmax; height: 30vmax; left: 40%; top: 50%; opacity: .35; animation: drift 26s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
 main, .foot { position: relative; }
 main, .foot { overflow-x: clip; }   /* off-screen slide-ins and bubbles must never widen the page on phones */
@@ -925,9 +932,9 @@ html.icd-open, html.icd-open body { overflow: hidden; }
 .fbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .jv > :not(.fbg), .icd > :not(.fbg) { position: relative; z-index: 1; }
 .jv > .jv__close, .icd > .jv__close { position: absolute; z-index: 3; }
-.fbg__item { position: absolute; width: var(--s); translate: -50% -50%; opacity: var(--o); filter: blur(var(--b));
+.fbg__item { position: absolute; width: var(--s); translate: -50% -50%; opacity: var(--o);
   animation: fbgIn .9s var(--spring) var(--d) both; }
-.fbg__item img { display: block; width: 100%; height: auto; rotate: var(--r); filter: drop-shadow(0 14px 16px rgba(42,19,32,.2));
+.fbg__item img { display: block; width: 100%; height: auto; rotate: var(--r); filter: drop-shadow(0 14px 16px rgba(42,19,32,.2)) blur(var(--b)); will-change: transform;
   animation: fbgFloat var(--ft) ease-in-out var(--fd) infinite alternate; }
 @keyframes fbgIn { from { opacity: 0; scale: .2; translate: -50% 10%; } }
 @keyframes fbgFloat { from { transform: translateY(-8px) rotate(-6deg); } to { transform: translateY(10px) rotate(7deg); } }

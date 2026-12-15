@@ -177,7 +177,12 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
   const STAG = showcase ? 0.22 : 0.3;                       // gap between fruit pieces
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);                      // see-through: the page's fruit backdrop shows behind the glass
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // sharpness follows the device: full detail where frames are fast, a little less only while frames run slow
+  const PR_MAX = Math.min(devicePixelRatio, 2), PR_MIN = Math.min(PR_MAX, 1);
+  // phones: begin a step below their (very dense) screens so the first seconds stay smooth, then sharpen if it keeps up
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let pr = touch ? Math.min(PR_MAX, 1.5) : PR_MAX, slowT = 0, fastT = 0;
+  renderer.setPixelRatio(pr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;               // keep juice colours true to the brand palette
   renderer.shadowMap.enabled = true;
@@ -531,8 +536,26 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
       obj.rotation.set(rx, 0, rz + (1 - g) * 0.6);
     }
   }
+  // the homepage glass is hidden behind an open juice / ice cream page: keep time, skip the drawing
+  const covered = () => showcase && /\b(jv-open|icd-open)\b/.test(document.documentElement.className);
+  function adaptRes(rawDt) {
+    if (!rawDt || rawDt > 0.1) return;                    // tab switch / hitch: not a real frame time
+    if (rawDt > 1 / 40) { slowT += rawDt; fastT = 0; } else { fastT += rawDt; slowT = Math.max(0, slowT - rawDt * 0.5); }
+    let next = pr;
+    if (slowT > 1.2 && pr > PR_MIN) next = Math.max(PR_MIN, pr - 0.25);      // ~1 s of slow frames: ease off
+    else if (fastT > 4 && pr < PR_MAX) next = Math.min(PR_MAX, pr + 0.25);    // ~4 s of fast frames: sharpen back
+    if (next !== pr) { pr = next; slowT = fastT = 0; renderer.setPixelRatio(pr); resize(); }
+  }
+  let lastDraw = 0;
   function frame(nowMs) {    raf = requestAnimationFrame(frame);
+    // 60 fps is plenty for the glass: on 90/120 Hz screens draw every other refresh, so scrolling and the
+    // rest of the page keep the full rate and the GPU does half the work
+    if (lastDraw && nowMs - lastDraw < 1000 / 66) return;
+    lastDraw = nowMs;
+    const rawDt = last ? nowMs / 1000 - last : 0;
     const now = nowMs / 1000, dt = Math.min(0.033, now - (last || now)); last = now;
+    if (covered()) { mixer.update(reduce ? 0 : dt); return; }
+    adaptRes(rawDt);
     const elapsed = now - t0;
     mixer.update(reduce ? 0 : dt);
 
@@ -632,6 +655,7 @@ export async function createViewer(canvas, { onProgress, showcase = false, extra
     },
     // lean the glass (radians) — used while it travels across the homepage
     setTilt(z, x = 0) { tiltZ = z; tiltX = x; },
-    resize
+    resize,
+    ...(import.meta.env.DEV ? { __dbg: { renderer, scene, juiceMat } } : {})   // dev-only: performance checks
   };
 }

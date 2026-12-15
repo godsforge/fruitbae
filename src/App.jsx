@@ -102,17 +102,20 @@ export default function App() {
     document.querySelectorAll('.reveal, .finale').forEach(el => io.observe(el));
 
     const para = [...document.querySelectorAll('[data-speed]')];
-    const onScroll = () => {
+    const speeds = para.map(el => parseFloat(el.dataset.speed));
+    let queued = 0;
+    const update = () => {
+      queued = 0;
       const vh = innerHeight;
-      para.forEach(el => {
-        const r = el.getBoundingClientRect(), c = r.top + r.height / 2 - vh / 2;
-        el.style.transform = `translate3d(0,${(c * parseFloat(el.dataset.speed)).toFixed(1)}px,0)`;
-      });
+      // read every position first, then write — one layout per frame instead of one per element
+      const centres = para.map(el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - vh / 2; });
+      para.forEach((el, i) => { el.style.transform = `translate3d(0,${(centres[i] * speeds[i]).toFixed(1)}px,0)`; });
     };
-    onScroll();
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };
+    update();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
-    return () => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+    return () => { io.disconnect(); cancelAnimationFrame(queued); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
 
   return (

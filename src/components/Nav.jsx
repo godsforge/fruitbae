@@ -8,16 +8,19 @@ export default function Nav({ menuOpen, setMenuOpen }) {
 
   useEffect(() => {
     const sections = NAV.map(([id]) => document.getElementById(id)).filter(Boolean);
-    const onScroll = () => {
+    let queued = 0;
+    const update = () => {
+      queued = 0;
       setScrolled(scrollY > 40);
       let a = sections[0];
       sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) a = s; });
       setActive(a.id);
     };
-    onScroll();
+    const onScroll = () => { if (!queued) queued = requestAnimationFrame(update); };   // once per frame
+    update();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
-    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+    return () => { cancelAnimationFrame(queued); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
 
   return (
