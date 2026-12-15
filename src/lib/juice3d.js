@@ -10,7 +10,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-const GLB_URL = 'assets/3d/juice-glass.glb';                 // served from public/
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+// served from public/; meshopt-compressed (gltf-transform meshopt), about half the original download
+const GLB_URL = 'assets/3d/juice-glass.glb';
 
 // must match tools/glass-model.js
 const R = 1.0, H = 3.6, T = 0.075, BASE = 0.42, FILLET = 0.03, GAP = 0.012, FULL = 0.88;
@@ -46,7 +48,35 @@ export function mixSRGB(hex, k) {
 let glbBuf = null;
 async function loadGLB() {
   const buf = await (glbBuf || (glbBuf = fetch(GLB_URL).then(r => { if (!r.ok) throw new Error('GLB ' + r.status); return r.arrayBuffer(); })));
-  return new Promise((ok, fail) => new GLTFLoader().parse(buf.slice(0), '', ok, fail));
+  const gltf = await new Promise((ok, fail) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf.slice(0), '', ok, fail));
+  gltf.scene.traverse(o => { if (o.isMesh) unquantize(o); });
+  return gltf;
+}
+
+// The compressed model stores each mesh as small integers plus a per-node scale/offset to expand them
+// (KHR_mesh_quantization). The code below edits vertices and sizes the pieces itself, as in the original float
+// model where every mesh node had scale 1 at the origin — so expand the vertices back to floats, bake that
+// scale/offset into them and reset the node (the scene's own placement of each piece is set later, in code).
+function unquantize(mesh) {
+  const geo = mesh.geometry;
+  const toFloat = a => {
+    if (a.array instanceof Float32Array && !a.normalized) return a;
+    const f = new Float32Array(a.count * a.itemSize);
+    const get = [a.getX, a.getY, a.getZ, a.getW];     // these undo the integer packing ("normalized")
+    for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) f[i * a.itemSize + k] = get[k].call(a, i);
+    return new THREE.BufferAttribute(f, a.itemSize);
+  };
+  for (const n in geo.attributes) geo.setAttribute(n, toFloat(geo.attributes[n]));
+  for (const n in geo.morphAttributes) geo.morphAttributes[n] = geo.morphAttributes[n].map(toFloat);
+  // the original nodes: Glass / Liquid at the origin, the spare Fruit_* pieces spaced along x by whole units
+  const keep = new THREE.Vector3(/^Fruit_/.test(mesh.name) ? Math.round(mesh.position.x) : 0, 0, 0);
+  const s = mesh.scale.x;                              // uniform
+  if (s === 1 && mesh.position.equals(keep)) return;
+  const bake = new THREE.Matrix4().compose(mesh.position.clone().sub(keep), mesh.quaternion, mesh.scale);
+  geo.applyMatrix4(bake);
+  (geo.morphAttributes.position || []).forEach(a => { for (let i = 0; i < a.array.length; i++) a.array[i] *= s; });   // deltas: scale only
+  mesh.position.copy(keep); mesh.quaternion.identity(); mesh.scale.set(1, 1, 1); mesh.updateMatrix();
+  geo.computeBoundingBox(); geo.computeBoundingSphere();
 }
 
 // soft studio caustic: bright refracted ring + lobes, tinted by the juice

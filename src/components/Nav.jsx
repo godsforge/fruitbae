@@ -26,7 +26,7 @@ export default function Nav({ menuOpen, setMenuOpen }) {
   return (
     <header className={'nav' + (scrolled ? ' scrolled' : '')} id="nav">
       <a href="#home" className="nav__brand" aria-label="Fruitbae home">
-        <img src="assets/img/logo.png" alt="Fruitbae logo" width="44" height="44" />
+        <img src="assets/img/logo.webp" alt="Fruitbae logo" width="44" height="44" />
         <span>FRUITBAE<sup>®</sup><small>Karur</small></span>
       </a>
       <nav className={'nav__links' + (menuOpen ? ' open' : '')} aria-label="Main">

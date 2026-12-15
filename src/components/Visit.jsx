@@ -30,7 +30,7 @@ export default function Visit() {
     <section ref={sec} className={'visit' + edge.cls} id="visit" style={edge.style}>
       <div className="wrap visit__grid">
         <div className="visit__card">
-          <img className="visit__logo" src="assets/img/logo.png" alt="Fruitbae — Crush to Drink" />
+          <img className="visit__logo" src="assets/img/logo.webp" alt="Fruitbae — Crush to Drink" />
           <h2 className="h2">FRUITBAE<sup>®</sup> | <em>Karur</em></h2>
           <p className="visit__type">Dessert restaurant · Juice bar</p>
           <ul className="info">
@@ -48,7 +48,7 @@ export default function Visit() {
           <iframe title="Fruitbae Karur on Google Maps" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           {/* Fruitbae pin: logo in a brand-pink marker, bobbing, with a pulse ripple on the spot */}
           <span className="visit__spot" aria-hidden="true"><i /><i /></span>
-          <span className="visit__pin" aria-hidden="true"><img src="assets/img/logo.png" alt="" /></span>
+          <span className="visit__pin" aria-hidden="true"><img src="assets/img/logo.webp" alt="" /></span>
         </div>
       </div>
     </section>

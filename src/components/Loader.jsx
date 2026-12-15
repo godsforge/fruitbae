@@ -143,13 +143,13 @@ export default function Loader({ onReveal }) {
       </div>
 
       <div className="jw__brand">
-        <img src="assets/img/logo.png" alt="" width="52" height="52" />
+        <img src="assets/img/logo.webp" alt="" width="52" height="52" />
         <div><b>FRUITBAE<sup>®</sup> · Karur</b><span ref={ref('msg')}>Picking the ripest watermelon…</span></div>
       </div>
 
       <div className="jw__meter" aria-hidden="true">
         <div className="jw__drops" ref={ref('drops')} />
-        {/* real 3D-rendered glass (assets/img/loader-glass.png); the juice fills behind it */}
+        {/* real 3D-rendered glass (assets/img/loader-glass.webp); the juice fills behind it */}
         <svg className="jw__glass" ref={ref('glass')} viewBox="0 0 520 860">
           <defs>
             <clipPath id="jwClip"><path d={CLIP} /></clipPath>
@@ -168,13 +168,13 @@ export default function Loader({ onReveal }) {
               <g transform="translate(260 0)"><g className="jw__surf"><ellipse rx="1" ry="1" className="jw__surfc" /><ellipse rx="1" ry="1" fill="url(#jwTop)" /></g></g>
             </g>
           </g>
-          <image href="assets/img/loader-glass.png" width="520" height="860" />
+          <image href="assets/img/loader-glass.webp" width="520" height="860" />
         </svg>
         <div className="jw__pct"><span ref={ref('pct')}>0</span><em>%</em></div>
       </div>
 
       <div className="jw__pour" ref={ref('pour')} aria-hidden="true">
-        <img src="assets/img/logo.png" alt="" width="170" height="170" />
+        <img src="assets/img/logo.webp" alt="" width="170" height="170" />
       </div>
     </div>
   );

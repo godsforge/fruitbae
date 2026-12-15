@@ -16,29 +16,29 @@ export const MAP_EMBED = 'https://maps.google.com/maps?q=10.9637586,78.0683147&z
 /* ---------------- hero flavour slider ---------------- */
 export const SLIDES = [
   {
-    word: 'Melonlicious', key: 'watermelon', glass: 'assets/img/glass-watermelon.png',
-    thumb: 'Product_image/imgi_71_03cd2c71bbc2f53f49fb319a02ecbf73.jpg',
+    word: 'Melonlicious', key: 'watermelon', glass: 'assets/img/glass-watermelon.webp',
+    thumb: 'Product_image/imgi_71_03cd2c71bbc2f53f49fb319a02ecbf73.webp',
     name: 'Watermelon Cooler', tags: ['Juicy', 'Minty', 'Refreshing'],
     c: { bg1: '#ff6b88', bg2: '#e0365c', deep: '#7c0f2b', tint: '#ffe3ea', juice: '#e8405f', juice2: '#ff9aae' },
     fruits: [['watermelon', -20], ['mint', 10], ['lime', 0], ['lime-2', 0], ['strawberries', -8], ['watermelon', 25], ['strawberry', 0], ['cherry', -20]]
   },
   {
-    word: 'Orangetastic', key: 'orange', glass: 'assets/img/glass-orange.png',
-    thumb: 'Product_image/imgi_217_e4facefad246072e6d7b2cf70f394aee.jpg',
+    word: 'Orangetastic', key: 'orange', glass: 'assets/img/glass-orange.webp',
+    thumb: 'Product_image/imgi_217_e4facefad246072e6d7b2cf70f394aee.webp',
     name: 'Orange Burst', tags: ['Zesty', 'Tangy', 'Sunny'],
     c: { bg1: '#ffad42', bg2: '#f27510', deep: '#7a3300', tint: '#fff1d6', juice: '#f48c1c', juice2: '#ffd27a' },
     fruits: [['orange', 0], ['orange-slice', 10], ['lime', 0], ['mint', -20], ['orange-2', 0], ['orange-slice', -25], ['mango', 0], ['lime-2', 20]]
   },
   {
-    word: 'Papayummy', key: 'papaya', glass: 'assets/img/glass-papaya.png',
-    thumb: 'Product_image/imgi_241_cddb39f23a754a4ad08b27776493ffed.jpg',
+    word: 'Papayummy', key: 'papaya', glass: 'assets/img/glass-papaya.webp',
+    thumb: 'Product_image/imgi_241_cddb39f23a754a4ad08b27776493ffed.webp',
     name: 'Papaya Velvet', tags: ['Silky', 'Tropical', 'Mellow'],
     c: { bg1: '#ff8a5c', bg2: '#e9482a', deep: '#7a1f0c', tint: '#ffe5d8', juice: '#f2643a', juice2: '#ffb08a' },
     fruits: [['mango', 10], ['papaya', -15], ['papaya-2', 0], ['orange-slice', 0], ['papaya', 8], ['mango', -10], ['kiwi', 0], ['orange', 0]]
   },
   {
-    word: 'Grapetastic', key: 'grape', glass: 'assets/img/glass-grape.png', wide: true,
-    thumb: 'Product_image/imgi_237_70c6d34748024f75ade9541d0808cbe7.jpg',
+    word: 'Grapetastic', key: 'grape', glass: 'assets/img/glass-grape.webp', wide: true,
+    thumb: 'Product_image/imgi_237_70c6d34748024f75ade9541d0808cbe7.webp',
     name: 'Grape Royale', tags: ['Bold', 'Juicy', 'Vibrant'],
     c: { bg1: '#b26ad0', bg2: '#7a3299', deep: '#360b4d', tint: '#f6dcff', juice: '#8a35a6', juice2: '#d79bf0' },
     fruits: [['cherries', -10], ['grapes', -6], ['pomegranate', 0], ['grapes', 20], ['cherry', 4], ['strawberry', 0], ['grapes', 30], ['cherries', 0]]

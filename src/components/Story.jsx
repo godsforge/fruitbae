@@ -98,7 +98,7 @@ export default function Story() {
                 <g transform="translate(260 0)"><g className="liquid__surf"><ellipse className="liquid__top" rx="1" ry="1" /><ellipse rx="1" ry="1" fill="url(#gtop)" /></g></g>
               </g>
             </g>
-            <image href="assets/img/loader-glass.png" width="520" height="860" />
+            <image href="assets/img/loader-glass.webp" width="520" height="860" />
           </svg>
           <div className="story__pct"><b ref={pct}>0</b>% full</div>
         </div>

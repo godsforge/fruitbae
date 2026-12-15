@@ -25,7 +25,7 @@ function Product({ j, onOpen, hidden }) {
           <img className="jp__fruit jp__fruit--b" src={j.fruit[1]} alt="" loading="lazy" />
           <span className="jp__glass">
             <img src={j.img} alt={j.alt} loading="lazy" draggable="false" />
-            <img className="jp__logo" src="assets/img/logo.png" alt="" />
+            <img className="jp__logo" src="assets/img/logo.webp" alt="" />
           </span>
         </span>
         <span className="jp__name">{j.name}</span>

@@ -96,6 +96,8 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   --j1: #ff5c7a; --j2: #d1123f; --p: 0;
   background: radial-gradient(120% 80% at 50% 0%, #fff 0%, #fff4ec 45%, #ffe3d6 100%); }
 .jw.gone { display: none; }
+/* off-screen blocks (App.jsx) hold their looping decorations still; they pick up again before scrolling into view */
+.is-off, .is-off * { animation-play-state: paused !important; }
 .jw.is-skip { transition: opacity .45s; }
 .jw.is-skip.is-reveal { opacity: 0; }
 

@@ -118,6 +118,16 @@ export default function App() {
     return () => { io.disconnect(); cancelAnimationFrame(queued); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
 
+  // the page has ~40 looping CSS decorations (bobbing fruit, waves, rain, spinning badges…); a block that is well off
+  // screen gets .is-off, which pauses its loops (style.css), so the browser only animates what can be seen
+  useEffect(() => {
+    const blocks = document.querySelectorAll('main > *, main ~ .sdiv, .foot');
+    const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('is-off', !en.isIntersecting)),
+      { rootMargin: '300px 0px' });
+    blocks.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <Loader onReveal={onReveal} />

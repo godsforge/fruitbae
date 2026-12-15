@@ -46,7 +46,7 @@ export function Footer() {
       <div className="wrap">
         <div className="foot__grid">
           <div className="foot__col foot__brandcol">
-            <a href="#home" className="nav__brand"><img src="assets/img/logo.png" alt="Fruitbae logo" width="48" height="48" /><span>FRUITBAE<sup>®</sup><small>Karur</small></span></a>
+            <a href="#home" className="nav__brand"><img src="assets/img/logo.webp" alt="Fruitbae logo" width="48" height="48" /><span>FRUITBAE<sup>®</sup><small>Karur</small></span></a>
             <p className="foot__blurb">Fresh-crushed juices, faloodas, sundaes and scoops — poured to order at Valli's Corner, MG Salai.</p>
             <div className="foot__cta">
               <a className="btn btn--brand btn--sm" {...ORDER_PROPS}>Order online</a>
