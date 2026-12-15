@@ -4,8 +4,6 @@
 import { EL, reduceMotion } from './util.js';
 
 const COUNT = 9, MAX_LIVE = 40;
-// thrown by the "Add more ice" buttons
-export const ICE = 'assets/img/ice-cube.webp';
 let layer = null, live = 0;
 
 function getLayer() {
@@ -54,8 +52,7 @@ export function installFruitBurst() {
     if (e.button > 0 || !e.target.closest) return;
     // never while grabbing a 3D glass to turn it, closing a view, typing, or during the loading screen
     if (e.target.closest('canvas, input, textarea, select, .jv__close, .jw:not(.gone)')) return;
-    // anything carrying data-fruits throws those: the "Add more ice" buttons (ice cubes), the whole home screen and
-    // the whole open juice page (the fruit in that juice's name)
+    // anything carrying data-fruits throws those (now only the home screen's arrow buttons)
     const el = e.target.closest('[data-fruits]');
     if (!el) return;
     // a page section (the home screen) only bursts for the mouse: on phones a touch there also starts a scroll
