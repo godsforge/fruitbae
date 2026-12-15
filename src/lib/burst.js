@@ -4,6 +4,8 @@
 import { EL, reduceMotion } from './util.js';
 
 const COUNT = 9, MAX_LIVE = 40;
+// thrown by a click anywhere that isn't a product
+const MIXED = ['strawberry', 'orange-slice', 'lime', 'cherry', 'kiwi', 'watermelon', 'mango', 'grapes', 'pineapple'];
 let layer = null, live = 0;
 
 function getLayer() {
@@ -49,9 +51,15 @@ export function fruitBurst(x, y, fruits) {
 // one listener for the whole page; fires before the click opens a dialog, so the burst shows over it
 export function installFruitBurst() {
   const onDown = e => {
-    const el = e.target.closest && e.target.closest('[data-fruits]');
-    if (!el || e.button > 0) return;
-    fruitBurst(e.clientX, e.clientY, el.dataset.fruits.split(',').map(s => s.trim()).filter(Boolean));
+    if (e.button > 0 || !e.target.closest) return;
+    const el = e.target.closest('[data-fruits]');
+    // a product throws its own fruit (mouse or touch)
+    if (el) return fruitBurst(e.clientX, e.clientY, el.dataset.fruits.split(',').map(s => s.trim()).filter(Boolean));
+    // anywhere else: a mixed handful, mouse only — on phones a touch also starts a scroll — and never while
+    // grabbing a 3D glass to turn it, typing, or during the loading screen
+    if (e.pointerType !== 'mouse') return;
+    if (e.target.closest('canvas, input, textarea, select, .jw:not(.gone)')) return;
+    fruitBurst(e.clientX, e.clientY, MIXED.slice().sort(() => Math.random() - 0.5));   // a different mix each click
   };
   // keyboard: Enter / Space on a product bursts from its centre
   const onKey = e => {
