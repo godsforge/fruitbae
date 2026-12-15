@@ -7,6 +7,7 @@ import { ICE, ORDER_PROPS } from '../data/content.js';
 import { EL, reduceMotion, replayClass } from '../lib/util.js';
 import { edgeOf } from '../lib/dividers.js';
 import { gsap, rise, useMotion } from '../lib/motion.js';
+import { StarFruitClose } from './Icons.jsx';
 import { leaveModal, pushModal, useModalBack } from '../lib/history.js';
 import { startScroll, stopScroll } from '../lib/scroll.js';
 
@@ -175,7 +176,7 @@ export default function IceCream() {
               </div>
             </div>
           </div>
-          <button className="jv__close" type="button" aria-label="Close" onClick={() => leaveModal('ice', closeDetail)} autoFocus>&times;</button>
+          <button className="jv__close" type="button" aria-label="Close" onClick={() => leaveModal('ice', closeDetail)} autoFocus><StarFruitClose /></button>
         </div>, document.body
       )}
     </section>

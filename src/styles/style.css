@@ -454,8 +454,14 @@ html.jv-open, html.jv-open body { overflow: hidden; }
 .jv__fill b { font-family: var(--f-display); font-weight: 900; font-size: 44px; color: var(--jv2); font-variant-numeric: tabular-nums; }
 .jv__hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .jv__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.jv__close { position: absolute; top: 22px; right: 22px; width: 50px; height: 50px; border-radius: 50%; background: #fff; font-size: 30px; line-height: 1; color: var(--ink);
-  box-shadow: 0 10px 26px -12px rgba(42,19,32,.5); transition: opacity .3s .3s; }
+.jv__close { position: absolute; top: 14px; right: 14px; width: 70px; height: 70px; padding: 0; background: none; border: 0; cursor: pointer; display: grid; place-items: center;
+  transition: opacity .3s .3s; }
+.starclose { position: relative; display: block; width: 100%; height: 100%; transition: rotate .6s var(--spring), scale .3s var(--spring); }
+.starclose img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 8px 12px rgba(42,19,32,.28)); }
+.starclose svg { position: absolute; inset: 22%; width: 56%; height: 56%; }
+.jv__close:hover .starclose, .jv__close:focus-visible .starclose { rotate: 72deg; scale: 1.1; }
+.jv__close:active .starclose { scale: .92; }
+.jv__close:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
 
 /* =========================================================
    STORY

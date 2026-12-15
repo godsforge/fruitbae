@@ -9,6 +9,7 @@ import { load3D } from '../lib/three.js';
 import { startScroll, stopScroll } from '../lib/scroll.js';
 import { edgeOf } from '../lib/dividers.js';
 import { gsap, useMotion } from '../lib/motion.js';
+import { StarFruitClose } from './Icons.jsx';
 import { leaveModal, pushModal, useModalBack } from '../lib/history.js';
 
 const ROWS = [JUICES.filter((_, i) => i % 2 === 0), JUICES.filter((_, i) => i % 2 === 1)];
@@ -160,7 +161,7 @@ export default function Juices() {
             <a className="btn btn--ghost" {...ORDER_PROPS}>Order online</a>
           </div>
         </div>
-        <button className="jv__close" type="button" ref={closeBtn} aria-label="Close 3D view" onClick={() => leaveModal('jv', close)}>&times;</button>
+        <button className="jv__close" type="button" ref={closeBtn} aria-label="Close 3D view" onClick={() => leaveModal('jv', close)}><StarFruitClose /></button>
       </div>
     </>
   );
